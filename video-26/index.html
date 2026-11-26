@@ -5,33 +5,208 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone-bas { position: absolute; left: 90px; right: 90px; top: 320px; display: flex; justify-content: center; }
+      .tuile-app { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; }
+      .tuile-app .icone { width: 110px; height: 110px; border-radius: 30px; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; }
+      .tuile-app .icone svg { width: 64px; height: 64px; }
+      .regle-gmc { display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 600; margin-top: 14px; }
+      .regle-gmc:first-child { margin-top: 0; }
+      .marque-regle { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+      .marque-regle svg { width: 28px; height: 28px; }
+      .avatar-g { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; flex: none; border: 2px solid rgba(255,255,255,0.7); }
+      .avatar-g img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+      .pers { width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,0.25); border: 2px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; flex: none; }
+      .pers svg { width: 60px; height: 60px; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-26</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      Montage « banni du GMC (Google Merchant Center) : fais-toi accompagner »,
+      DA Apple validée sur video-24. Icônes génériques (pas de logo Google),
+      pas de capture. À vérifier : « Claude ou ChatGPT » (whisper : « Claude
+      des Petits DPT »).
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.03" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="37.03"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="37.03" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="37.03" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- 1 — Banni du GMC -->
+      <div class="clip" id="s1" data-start="0" data-duration="6.68" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#ff6b5e" stroke-width="2"/><path d="M5.6 5.6 L18.4 18.4" stroke="#ff6b5e" stroke-width="2"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Banni du GMC ?</div><div class="ile-sous">Google Merchant Center</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k1" style="position: relative; display: flex; align-items: center; gap: 40px; padding: 30px 46px">
+            <div class="tuile-app"><div class="icone"><svg viewBox="0 0 24 24"><path d="M4 9 L5.5 4 H18.5 L20 9 Z M5 9 V20 H19 V9" fill="none" stroke="#3a3f3a" stroke-width="1.8" stroke-linejoin="round"/></svg></div>GMC</div>
+            <svg viewBox="0 0 60 24" style="width: 110px"><path id="fl1" d="M4 12 H52 M42 4 L52 12 L42 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg>
+            <div class="tuile-app"><div class="icone"><svg viewBox="0 0 24 24"><path d="M3 4 H6 L8.5 15 H18 L20.5 7 H7" fill="none" stroke="#3a3f3a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9.5" cy="19" r="1.6" fill="#3a3f3a"/><circle cx="17" cy="19" r="1.6" fill="#3a3f3a"/></svg></div>Google Shopping</div>
+          </div>
         </div>
       </div>
+
+      <!-- 2 — La seule barrière à l'entrée -->
+      <div class="clip" id="s2" data-start="6.68" data-duration="3.84" data-track-index="1">
+        <div class="ile" id="i2">
+          <div class="ile-bloc"><div class="ile-titre">Être accepté sur le GMC</div><div class="ile-sous">la seule barrière à l'entrée sur Google</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k2" style="position: relative; padding: 20px 40px">
+            <svg viewBox="0 0 400 200" style="width: 520px; height: 260px">
+              <rect x="40" y="70" width="22" height="120" rx="6" fill="rgba(255,255,255,0.85)"/>
+              <g id="barre"><rect x="51" y="78" width="300" height="22" rx="11" fill="#fff"/><rect x="110" y="78" width="40" height="22" fill="#ff6b5e"/><rect x="210" y="78" width="40" height="22" fill="#ff6b5e"/><rect x="310" y="78" width="40" height="22" fill="#ff6b5e"/></g>
+              <path d="M20 190 H380" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-4 — Sans accompagnement, plein de règles -->
+      <div class="clip" id="s3" data-start="10.52" data-duration="10.82" data-track-index="1">
+        <div class="ile" id="i3">
+          <div class="ile-bloc"><div class="ile-titre">Sans accompagnement</div><div class="ile-sous">tu vas vraiment galérer</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k3" style="position: relative; padding: 30px 40px">
+            <div class="regle-gmc" id="r1"><div class="marque-regle" style="background: #34c759"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Des politiques cohérentes</div>
+            <div class="regle-gmc" id="r2"><div class="marque-regle" style="background: #ff6b5e"><svg viewBox="0 0 24 24"><path d="M7 7 L17 17 M17 7 L7 17" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>Pas de fausses promotions</div>
+            <div class="regle-gmc" id="r3"><div class="marque-regle" style="background: #ff6b5e"><svg viewBox="0 0 24 24"><path d="M7 7 L17 17 M17 7 L7 17" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>Pas de faux avis</div>
+            <div class="regle-gmc" id="r4" style="color: rgba(255,255,255,0.7)"><div class="marque-regle" style="background: rgba(255,255,255,0.25)"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.8" fill="#fff"/><circle cx="12" cy="12" r="1.8" fill="#fff"/><circle cx="18" cy="12" r="1.8" fill="#fff"/></svg></div>Et plein d'autres choses</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 — Bloqué ? Fais-toi accompagner -->
+      <div class="clip" id="s5" data-start="21.34" data-duration="3.56" data-track-index="1">
+        <div class="ile" id="i5">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8 11 V8 a4 4 0 0 1 8 0 V11" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Bloqué sur le GMC ?</div><div class="ile-sous">fais-toi accompagner</div></div>
+        </div>
+      </div>
+
+      <!-- 6 — L'accompagnement de Gaspard, quelqu'un de chez Google -->
+      <div class="clip" id="s6" data-start="24.90" data-duration="7.72" data-track-index="1">
+        <div class="ile" id="i6">
+          <div class="ile-bloc"><div class="ile-titre">L'accompagnement de Gaspard</div><div class="ile-sous">avec quelqu'un qui bosse chez Google</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k6" style="position: relative; display: flex; align-items: center; gap: 22px; padding: 28px 40px">
+            <div class="avatar-g"><img src="assets/gaspard.jpg" alt="Gaspard Grosjean" /></div>
+            <svg viewBox="0 0 60 24" style="width: 70px"><path id="lien6" d="M4 12 H56" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg>
+            <div class="pers" id="g6"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="#fff"/><path d="M4 21 C4 15 20 15 20 21" fill="#fff"/></svg></div>
+            <div id="t6" style="font-size: 30px; font-weight: 600; white-space: nowrap">de chez Google</div>
+          </div>
+        </div>
+        <div class="zone-bas" style="top: 520px">
+          <div class="carte-apple" id="k6b" style="position: relative; display: flex; align-items: center; gap: 18px; padding: 20px 34px">
+            <svg viewBox="0 0 24 24" style="width: 46px; height: 46px"><path d="M12 2.5 L20 5.5 V11.5 C20 16 16.6 19.6 12 21.5 C7.4 19.6 4 16 4 11.5 V5.5 Z" fill="rgba(52,199,89,0.3)" stroke="#34c759" stroke-width="1.8"/><path d="M8.5 12 L11 14.5 L15.5 9.5" fill="none" stroke="#34c759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="carte-apple-titre" style="font-size: 34px">Impossible de te faire ban</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 — Pas les moyens : demande à Claude -->
+      <div class="clip" id="s7" data-start="32.62" data-duration="4.41" data-track-index="1">
+        <div class="ile" id="i7">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 2 L13.8 9.2 L21 11 L13.8 12.8 L12 20 L10.2 12.8 L3 11 L10.2 9.2 Z" fill="#fff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Pas les moyens ?</div><div class="ile-sous">demande directement à Claude</div></div>
+        </div>
+      </div>
+
+      <audio id="w1" src="assets/sfx-pro/swoosh-court.mp3" data-start="0.2" data-duration="1.0" data-volume="0.25"></audio>
+      <audio id="p1" src="assets/sfx-pro/whoosh-pop-leger.mp3" data-start="3.7" data-duration="0.21" data-volume="0.3"></audio>
+      <audio id="w2" src="assets/sfx-pro/swoosh-transition.mp3" data-start="6.68" data-duration="0.6" data-volume="0.25"></audio>
+      <audio id="w3" src="assets/sfx-pro/swoosh-transition.mp3" data-start="10.52" data-duration="0.6" data-volume="0.25"></audio>
+      <audio id="c1" src="assets/sfx-pro/clic-interface.mp3" data-start="16.5" data-duration="0.24" data-volume="0.25"></audio>
+      <audio id="c2" src="assets/sfx-pro/clic-interface.mp3" data-start="17.9" data-duration="0.24" data-volume="0.25"></audio>
+      <audio id="c3" src="assets/sfx-pro/clic-interface.mp3" data-start="18.9" data-duration="0.24" data-volume="0.25"></audio>
+      <audio id="w5" src="assets/sfx-pro/swoosh-transition.mp3" data-start="21.34" data-duration="0.6" data-volume="0.25"></audio>
+      <audio id="w6" src="assets/sfx-pro/swoosh-transition.mp3" data-start="24.9" data-duration="0.6" data-volume="0.25"></audio>
+      <audio id="p6" src="assets/sfx-pro/pop-bulle.mp3" data-start="30.4" data-duration="0.42" data-volume="0.22"></audio>
+      <audio id="w7" src="assets/sfx-pro/swoosh-court.mp3" data-start="32.62" data-duration="1.0" data-volume="0.22"></audio>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="37.03" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      const prises = [0, 6.68, 10.52, 21.34, 24.9, 32.62, 37.03];
+      prises.slice(0, -1).forEach((debut, i) => {
+        const base = i % 2 ? 1.04 : 1.0;
+        tl.fromTo("#rush", { scale: base }, { scale: base + 0.02, duration: prises[i + 1] - debut, ease: "none", immediateRender: false }, debut);
+      });
+
+      /* Aides de la DA Apple (modeles/apple.js) */
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 260, opacity: 0, filter: "blur(14px)", scale: 0.92 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 120, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+      function apparait(sel, t) {
+        tl.fromTo(sel, { opacity: 0, x: -20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, t);
+      }
+
+      /* 1 — GMC → Google Shopping */
+      morpheEntre("#i1", 0.2);
+      sortDuBas("#k1", 3.7);
+      tl.fromTo("#fl1", { strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 4.6);
+      morpheSort("#i1", 6.25);
+      rentre("#k1", 6.3);
+
+      /* 2 — la barrière qui se lève */
+      morpheEntre("#i2", 6.68);
+      sortDuBas("#k2", 7.4);
+      tl.fromTo("#barre", { rotation: 0, svgOrigin: "51 89" }, { rotation: -70, svgOrigin: "51 89", duration: 0.9, ease: "power2.inOut" }, 8.9);
+      morpheSort("#i2", 10.1);
+      rentre("#k2", 10.15);
+
+      /* 3-4 — galérer, les règles */
+      morpheEntre("#i3", 10.52);
+      sortDuBas("#k3", 14.9);
+      tl.set(["#r1", "#r2", "#r3", "#r4"], { opacity: 0 }, 10.52);
+      apparait("#r1", 16.4);
+      apparait("#r2", 17.8);
+      apparait("#r3", 18.8);
+      apparait("#r4", 19.6);
+      morpheSort("#i3", 20.9);
+      rentre("#k3", 20.95);
+
+      /* 5 — bloqué */
+      morpheEntre("#i5", 21.34);
+      morpheSort("#i5", 24.45);
+
+      /* 6 — Gaspard et l'expert Google */
+      morpheEntre("#i6", 24.9);
+      sortDuBas("#k6", 26.2);
+      tl.fromTo("#lien6", { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.6 }, 27.9);
+      tl.fromTo(["#g6", "#t6"], { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, stagger: 0.15 }, 28.3);
+      sortDuBas("#k6b", 30.4);
+      morpheSort("#i6", 32.2);
+      rentre(["#k6", "#k6b"], 32.25);
+
+      /* 7 — Claude */
+      morpheEntre("#i7", 32.62);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
