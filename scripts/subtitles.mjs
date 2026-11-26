@@ -7,6 +7,7 @@
  *   node scripts/subtitles.mjs --projet video-1 --coupes video-1/cuts.json
  *
  * Le transcript attendu est celui de `hyperframes transcribe` (timings au mot).
+ * --style apple : sous-titres en minuscules, blancs, flou → net (DA de video-24).
  * Si --coupes est fourni, les timings sont recalés sur la vidéo déjà coupée.
  */
 
@@ -78,7 +79,8 @@ function echapper(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function construireHtml(lignes, duree) {
+export function construireHtml(lignes, duree, style = "classique") {
+  const apple = style === "apple";
   const blocs = [];
   const anims = [];
 
@@ -89,12 +91,12 @@ export function construireHtml(lignes, duree) {
     const butoir = suivante ? suivante[0].debut - 0.02 : duree;
     const fin = Math.max(debut + 0.1, Math.min(duree, butoir, ligne[ligne.length - 1].fin + 0.12));
     const mots = ligne
-      .map((m, j) => `<span class="mot" id="l${i}m${j}">${echapper(m.mot.toUpperCase())}</span>`)
+      .map((m, j) => `<span class="mot" id="l${i}m${j}">${echapper(apple ? m.mot.toLowerCase() : m.mot.toUpperCase())}</span>`)
       .join("\n            ");
 
     blocs.push(
       `      <div class="clip" id="sous-titre-${i + 1}" data-start="${debut.toFixed(3)}" data-duration="${(fin - debut).toFixed(3)}" data-track-index="0">
-        <div class="rail-sous-titres">
+        <div class="${apple ? "rail-apple" : "rail-sous-titres"}">
           <div class="ligne">
             ${mots}
           </div>
@@ -102,6 +104,14 @@ export function construireHtml(lignes, duree) {
       </div>`,
     );
 
+    if (apple) {
+      /* DA Apple : la ligne entière apparaît floutée puis nette, sans karaoké. */
+      const sel = `#sous-titre-${i + 1} .ligne`;
+      anims.push(
+        `      tl.fromTo("${sel}", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, ${debut.toFixed(3)});`,
+      );
+      return;
+    }
     ligne.forEach((m, j) => {
       const sel = `#l${i}m${j}`;
       anims.push(
@@ -117,7 +127,12 @@ export function construireHtml(lignes, duree) {
   <head>
     <meta charset="UTF-8" />
     <script src="vendor/gsap.min.js"><\/script>
-    <link rel="stylesheet" href="identity.css" />
+    <link rel="stylesheet" href="identity.css" />${apple ? `
+    <style>
+      .rail-apple { position: absolute; left: 80px; right: 80px; top: 1180px; text-align: center; }
+      .rail-apple .ligne { display: inline-block; font-family: Inter, sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.02em; line-height: 1.1; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35); }
+      .rail-apple .mot { margin: 0 0.12em; }
+    </style>` : ""}
   </head>
   <body>
     <div
@@ -191,7 +206,7 @@ function principal() {
   }
 
   const duree = Number(o.duree || (mots[mots.length - 1].fin + 0.3).toFixed(3));
-  const html = construireHtml(enLignes(mots, Number(o.motsParLigne || 3)), duree);
+  const html = construireHtml(enLignes(mots, Number(o.motsParLigne || 3)), duree, o.style || "classique");
 
   mkdirSync(dirname(sortie), { recursive: true });
   writeFileSync(sortie, html);

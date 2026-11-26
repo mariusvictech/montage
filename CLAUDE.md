@@ -61,6 +61,17 @@ Si `hyperframes` n'est pas dans le PATH : `bash scripts/setup.sh` puis
    pas de rebonds ni de gros sons (au plus quelques clics à 0,15) ; le
    motion design sert surtout à visualiser les chiffres qu'il donne
    (compteurs, barres, avant/après). Référence : `video-21/index.html`.
+   **À partir de video-24 : nouvelle DA « Apple / morphing »** (référence :
+   un TikTok qu'il a montré, captures dans `modeles/reference-apple/`).
+   `modeles/apple.css` (à copier dans `video-N/`) et `modeles/apple.js`
+   (aides `morpheEntre`, `morpheSort`, `sortDuBas`, `changeTexte`) : une
+   « île » en verre dépoli clair en haut qui naît d'une pilule et s'étire en
+   carte titre (icône, titre, sous-titre gris, étape « 1/3 » avec anneau),
+   des cartes en verre clair qui sortent du bas, tout en fondus flous, pas de
+   voile sombre (`.voile-apple`), couleurs désaturées. Sous-titres :
+   `subtitles.mjs --style apple` (minuscules blanches, flou → net, milieu
+   bas, pas de karaoké). Sons : de vrais whooshes doux qu'il télécharge
+   (`video-N/assets/sfx-pro/`), pas les sons synthétisés de `make-sfx`.
 5. **Captures d'écran** : il les dépose dans `video-N/assets/` avec le rush
    (png, jpg, heic). Un HEIC d'iPhone est en tuiles, ffmpeg n'en lit qu'une :
    le convertir avec `pip install pillow-heif` puis PIL. Ne garder que la
