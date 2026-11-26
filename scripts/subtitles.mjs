@@ -7,7 +7,8 @@
  *   node scripts/subtitles.mjs --projet video-1 --coupes video-1/cuts.json
  *
  * Le transcript attendu est celui de `hyperframes transcribe` (timings au mot).
- * --style apple : sous-titres en minuscules, blancs, flou → net (DA de video-24).
+ * --style apple : sous-titres en minuscules, blancs, flou → net (DA de video-24) ;
+ *   --haut <px> règle leur hauteur (1540 par défaut, sous le menton).
  * Si --coupes est fourni, les timings sont recalés sur la vidéo déjà coupée.
  */
 
@@ -79,7 +80,7 @@ function echapper(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function construireHtml(lignes, duree, style = "classique") {
+export function construireHtml(lignes, duree, style = "classique", top = 1540) {
   const apple = style === "apple";
   const blocs = [];
   const anims = [];
@@ -108,8 +109,10 @@ export function construireHtml(lignes, duree, style = "classique") {
       /* DA Apple : la ligne entière apparaît floutée puis nette, sans karaoké. */
       const sel = `#sous-titre-${i + 1} .ligne`;
       anims.push(
-        `      tl.fromTo("${sel}", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, ${debut.toFixed(3)});`,
+        `      tl.fromTo("${sel}", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power2.out", immediateRender: false }, ${debut.toFixed(3)});`,
       );
+      /* Effacement explicite : la ligne ne doit jamais rester sous la suivante. */
+      anims.push(`      tl.to("${sel}", { opacity: 0, duration: 0.06 }, ${Math.max(debut + 0.1, fin - 0.06).toFixed(3)});`);
       return;
     }
     ligne.forEach((m, j) => {
@@ -129,8 +132,8 @@ export function construireHtml(lignes, duree, style = "classique") {
     <script src="vendor/gsap.min.js"><\/script>
     <link rel="stylesheet" href="identity.css" />${apple ? `
     <style>
-      .rail-apple { position: absolute; left: 80px; right: 80px; top: 1180px; text-align: center; }
-      .rail-apple .ligne { display: inline-block; font-family: Inter, sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.02em; line-height: 1.1; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35); }
+      .rail-apple { position: absolute; left: 80px; right: 80px; top: ${top}px; text-align: center; }
+      .rail-apple .ligne { display: inline-block; font-family: Inter, sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.02em; line-height: 1.1; color: #fff; text-transform: none; opacity: 0; text-shadow: 0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35); }
       .rail-apple .mot { margin: 0 0.12em; }
     </style>` : ""}
   </head>
@@ -206,7 +209,7 @@ function principal() {
   }
 
   const duree = Number(o.duree || (mots[mots.length - 1].fin + 0.3).toFixed(3));
-  const html = construireHtml(enLignes(mots, Number(o.motsParLigne || 3)), duree, o.style || "classique");
+  const html = construireHtml(enLignes(mots, Number(o.motsParLigne || 3)), duree, o.style || "classique", Number(o.haut || 1540));
 
   mkdirSync(dirname(sortie), { recursive: true });
   writeFileSync(sortie, html);

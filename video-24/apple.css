@@ -9,27 +9,29 @@
    - sons : vrais whooshes doux téléchargés, pas de sons synthétisés. */
 
 :root {
-  --verre-clair: rgba(210, 222, 205, 0.34);
+  --verre-clair: rgba(34, 38, 34, 0.46);
   --verre-clair-fort: rgba(225, 233, 220, 0.5);
-  --liseré-clair: rgba(255, 255, 255, 0.28);
+  --liseré-clair: rgba(255, 255, 255, 0.22);
   --texte-ile: #ffffff;
   --texte-ile-doux: rgba(255, 255, 255, 0.72);
   --accent-ile: #8ec5ff;
   --ombre-ile: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 
-/* Le rush : pas de voile sombre, juste un léger dégradé en haut pour l'île. */
+/* Le rush : pas de voile sombre, juste un dégradé léger en haut (île) et en bas
+   (sous-titres). Le verre est teinté sombre pour rester lisible sur un mur
+   blanc ; sur un fond sombre, on peut l'éclaircir. */
 .voile-apple {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 22%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 40%), linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 25%);
 }
 
 /* L'île : conteneur centré en haut, dont la largeur et la hauteur morphent. */
 .ile {
   position: absolute;
   left: 50%;
-  top: 150px;
+  top: 120px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
