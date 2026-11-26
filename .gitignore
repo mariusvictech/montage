@@ -17,3 +17,8 @@ video-*/*.mp4
 
 # macOS
 .DS_Store
+
+# Fichiers temporaires du rendu HyperFrames
+video-*/work-*/
+video-*/.*.hf-transaction-*/
+video-*/.transcode-cache/
