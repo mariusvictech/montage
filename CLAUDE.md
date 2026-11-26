@@ -73,6 +73,7 @@ Si `hyperframes` n'est pas dans le PATH : `bash scripts/setup.sh` puis
    bas, pas de karaoké). Sons : de vrais whooshes doux qu'il télécharge
    (`video-N/assets/sfx-pro/`), pas les sons synthétisés de `make-sfx` ;
    une première série Mixkit est dans `modeles/sfx-pro/` (à copier).
+   Référence validée par l'utilisateur (« parfait ») : `video-24/index.html`.
 5. **Captures d'écran** : il les dépose dans `video-N/assets/` avec le rush
    (png, jpg, heic). Un HEIC d'iPhone est en tuiles, ffmpeg n'en lit qu'une :
    le convertir avec `pip install pillow-heif` puis PIL. Ne garder que la
