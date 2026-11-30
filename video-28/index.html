@@ -5,33 +5,102 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone-bas { position: absolute; left: 90px; right: 90px; top: 320px; display: flex; justify-content: center; }
+      .ecran-verre { position: absolute; left: 70px; right: 70px; top: 260px; border-radius: 30px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.35); box-shadow: 0 24px 70px rgba(0,0,0,0.35); background: #fff; }
+      .ecran-verre img { display: block; width: 100%; }
+      .seuil-ligne { position: relative; width: 640px; height: 200px; margin-top: 10px; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-28</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      Montage « 2 200 € perdus sur mon premier shop : les erreurs à éviter »,
+      DA Apple épurée (video-27) : aucun son, cuts + sous-titres.
+      Deux interventions : les captures (Google Ads, ventes Shopify) quand il
+      parle de ce qu'il a perdu, et un seul motion design sur la règle de
+      coupe (couper le shop quand la pub dépasse deux fois la marge du panier
+      moyen). Captures sans nom de compte ni de boutique.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="85.40" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="85.40"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="85.40" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="85.40" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- Les captures : ce que le premier shop a coûté -->
+      <div class="clip" id="s-captures" data-start="1.70" data-duration="7.90" data-track-index="1">
+        <div class="ecran-verre" id="e1"><img src="assets/google-ads.png" alt="Google Ads : 12,6 k clics, 984 k impressions, CPC 0,27 €, coût 3,44 k €" /></div>
+        <div class="ecran-verre" id="e2"><img src="assets/shopify-ventes.png" alt="Shopify : ventes totales 3 469,80 € du 1 mai au 30 nov. 2026" /></div>
+      </div>
+
+      <!-- Le seul motion design : la règle de coupe -->
+      <div class="clip" id="s-regle" data-start="9.70" data-duration="5.70" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="6.5" cy="17" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8.6 8.6 L20 18 M8.6 15.4 L20 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">L'erreur principale</div><div class="ile-sous">ne pas savoir couper ton shop</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k1" style="position: relative; padding: 26px 36px; white-space: normal">
+            <div class="carte-apple-titre" style="font-size: 32px">Dépense pub</div>
+            <svg class="seuil-ligne" viewBox="0 0 640 200">
+              <rect x="0" y="70" width="640" height="56" rx="16" fill="rgba(255,255,255,0.12)"/>
+              <rect id="barre-pub" x="0" y="70" width="640" height="56" rx="16" fill="#ff8a80"/>
+              <path d="M300 40 V156" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>
+              <text x="300" y="28" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="#fff">2 × la marge du panier moyen</text>
+              <text id="coupe" x="470" y="190" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#ff8a80" opacity="0">→ tu coupes</text>
+            </svg>
+          </div>
         </div>
       </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="85.40" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      const prises = [0, 1.7, 9.7, 15.4, 47.7, 71.0, 85.4];
+      prises.slice(0, -1).forEach((debut, i) => {
+        const base = i % 2 ? 1.04 : 1.0;
+        tl.fromTo("#rush", { scale: base }, { scale: base + 0.015, duration: prises[i + 1] - debut, ease: "none", immediateRender: false }, debut);
+      });
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 200, opacity: 0, filter: "blur(14px)", scale: 0.94 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 100, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+
+      /* Les captures, l'une après l'autre */
+      sortDuBas("#e1", 1.8);
+      rentre("#e1", 5.3);
+      sortDuBas("#e2", 5.6);
+      rentre("#e2", 9.2);
+
+      /* La règle de coupe */
+      morpheEntre("#i1", 9.8);
+      sortDuBas("#k1", 11.6);
+      tl.fromTo("#barre-pub", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 0.75, duration: 1.4, ease: "power1.inOut" }, 12.6);
+      tl.fromTo("#coupe", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 14.0);
+      morpheSort("#i1", 15.0);
+      rentre("#k1", 15.05);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
