@@ -74,6 +74,13 @@ Si `hyperframes` n'est pas dans le PATH : `bash scripts/setup.sh` puis
    (`video-N/assets/sfx-pro/`), pas les sons synthétisés de `make-sfx` ;
    une première série Mixkit est dans `modeles/sfx-pro/` (à copier).
    Référence validée par l'utilisateur (« parfait ») : `video-24/index.html`.
+   **À partir de video-27 : DA Apple « épurée »** — plus naturel, pas de
+   montage chargé. **Aucun son** (ni sfx-pro ni sfx). Le début de la vidéo :
+   juste les cuts et les sous-titres apple, rien d'autre. Un seul moment de
+   motion design (deux au maximum), placé sur le passage qui s'y prête (là
+   où il donne son avis, explique un concept, cite des chiffres), dans la
+   grammaire Apple (île + carte en verre). Les captures qu'il envoie sont
+   intégrées au moment où il en parle, en carte de verre.
 5. **Captures d'écran** : il les dépose dans `video-N/assets/` avec le rush
    (png, jpg, heic). Un HEIC d'iPhone est en tuiles, ffmpeg n'en lit qu'une :
    le convertir avec `pip install pillow-heif` puis PIL. Ne garder que la

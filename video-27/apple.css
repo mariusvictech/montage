@@ -1,0 +1,157 @@
+/* DA « Apple / morphing » — à partir de video-24.
+   Référence montrée par l'utilisateur (TikTok, style à la Apple) :
+   - une « île » en verre dépoli clair en haut, qui part d'une petite pilule
+     et s'étire en carte titre (icône, titre, sous-titre gris) — morphing ;
+   - des cartes en verre clair qui sortent du bas, s'étirent depuis une
+     pilule, avec chiffres ou étapes (« 1/3 », anneau de progression) ;
+   - sous-titres blancs en minuscules, au milieu-bas, flou → net ;
+   - tout en fondus flous, couleurs désaturées, rien de criard ;
+   - sons : vrais whooshes doux téléchargés, pas de sons synthétisés. */
+
+:root {
+  --verre-clair: rgba(34, 38, 34, 0.46);
+  --verre-clair-fort: rgba(225, 233, 220, 0.5);
+  --liseré-clair: rgba(255, 255, 255, 0.22);
+  --texte-ile: #ffffff;
+  --texte-ile-doux: rgba(255, 255, 255, 0.72);
+  --accent-ile: #8ec5ff;
+  --ombre-ile: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+/* Le rush : pas de voile sombre, juste un dégradé léger en haut (île) et en bas
+   (sous-titres). Le verre est teinté sombre pour rester lisible sur un mur
+   blanc ; sur un fond sombre, on peut l'éclaircir. */
+.voile-apple {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 40%), linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 25%);
+}
+
+/* L'île : conteneur centré en haut, dont la largeur et la hauteur morphent. */
+.ile {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 40px;
+  height: 150px;
+  border-radius: 75px;
+  background: var(--verre-clair);
+  backdrop-filter: blur(30px) saturate(130%);
+  -webkit-backdrop-filter: blur(30px) saturate(130%);
+  border: 1.5px solid var(--liseré-clair);
+  box-shadow: var(--ombre-ile);
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--texte-ile);
+}
+
+.ile-icone {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.ile-titre {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ile-sous {
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--texte-ile-doux);
+  line-height: 1.2;
+}
+
+.ile-etape {
+  color: var(--accent-ile);
+  font-weight: 800;
+  margin-right: 10px;
+}
+
+/* Anneau de progression (étape n / total) */
+.anneau-ile {
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+
+/* Cartes du bas : verre clair, sortent de dessous et s'étirent. */
+.carte-apple {
+  position: absolute;
+  padding: 26px 34px;
+  border-radius: 40px;
+  background: var(--verre-clair);
+  backdrop-filter: blur(30px) saturate(130%);
+  -webkit-backdrop-filter: blur(30px) saturate(130%);
+  border: 1.5px solid var(--liseré-clair);
+  box-shadow: var(--ombre-ile);
+  color: var(--texte-ile);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.carte-apple-titre {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.carte-apple-chiffre {
+  margin-top: 8px;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.carte-apple-chiffre small {
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--texte-ile-doux);
+}
+
+.liste-apple {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ligne-apple {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 38px;
+  font-weight: 600;
+}
+
+.puce-apple {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  background: var(--accent-ile);
+  color: #0b1a2a;
+}
+
+.ligne-apple--attente {
+  opacity: 0.45;
+}
+
+.ligne-apple--attente .puce-apple {
+  background: rgba(255, 255, 255, 0.35);
+}
