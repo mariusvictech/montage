@@ -5,33 +5,103 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone-bas { position: absolute; left: 90px; right: 90px; top: 320px; display: flex; justify-content: center; }
+      .capture-tiktok { position: absolute; left: 50%; top: 230px; width: 470px; margin-left: -235px; border-radius: 34px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.3); box-shadow: 0 24px 70px rgba(0,0,0,0.4); }
+      .capture-tiktok img { display: block; width: 100%; }
+      .etape-shop { display: flex; align-items: center; gap: 20px; }
+      .etape-shop + .etape-shop { margin-top: 18px; }
+      .pastille-shop { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+      .pastille-shop svg { width: 36px; height: 36px; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-27</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      Montage « les avis sur l'accompagnement de Gaspard, et une formation
+      n'est pas magique », DA Apple épurée (à partir de video-27) : aucun son,
+      le début en cuts + sous-titres seulement. Deux interventions :
+      la capture du TikTok « Balance ton scameur ecom » quand il en parle,
+      et un seul motion design sur son avis sur les formations (premier shop,
+      1 500 à 2 000 € perdus, puis un shop rentable).
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.53" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="62.53"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="62.53" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="62.53" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- La capture du TikTok, quand il en parle -->
+      <div class="clip" id="s-capture" data-start="5.40" data-duration="7.20" data-track-index="1">
+        <div class="capture-tiktok" id="capture"><img src="assets/tiktok-scameur.jpg" alt="TikTok « Balance ton scameur ecom »" /></div>
+      </div>
+
+      <!-- Le seul motion design : une formation, ce n'est pas magique -->
+      <div class="clip" id="s-avis" data-start="39.60" data-duration="12.90" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 20 L14 10 M15 4 V7 M18.5 5.5 L16.5 7.5 M20 9 H17" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Une formation, c'est pas magique</div><div class="ile-sous">il faut juste ne pas s'arrêter</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k1" style="position: relative; padding: 30px 40px">
+            <div class="etape-shop" id="e1">
+              <div class="pastille-shop" style="background: rgba(255,107,94,0.85)"><svg viewBox="0 0 24 24"><path d="M5 9 L6.5 4.5 H17.5 L19 9 Z M6 9 V19 H18 V9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <div><div class="carte-apple-titre" style="font-size: 32px">Mon premier shop</div><div class="carte-apple-chiffre" style="color: #ff8a80">− 1 500 à 2 000 €</div></div>
+            </div>
+            <div class="etape-shop" id="e2">
+              <div class="pastille-shop" style="background: #34c759"><svg viewBox="0 0 24 24"><path d="M4 16 L9.5 10.5 L13 14 L20 7 M15 7 H20 V12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div><div class="carte-apple-titre" style="font-size: 32px">Sans m'arrêter</div><div class="carte-apple-chiffre" style="color: #7ee2a0">un shop rentable</div></div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="62.53" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      /* Un léger changement de cadre à chaque grande partie, sans effet */
+      const prises = [0, 5.4, 12.6, 39.6, 52.5, 62.53];
+      prises.slice(0, -1).forEach((debut, i) => {
+        const base = i % 2 ? 1.04 : 1.0;
+        tl.fromTo("#rush", { scale: base }, { scale: base + 0.015, duration: prises[i + 1] - debut, ease: "none", immediateRender: false }, debut);
+      });
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 200, opacity: 0, filter: "blur(14px)", scale: 0.94 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 100, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+
+      /* La capture du TikTok */
+      sortDuBas("#capture", 5.5);
+      rentre("#capture", 12.2);
+
+      /* L'avis sur les formations */
+      morpheEntre("#i1", 39.8);
+      sortDuBas("#k1", 41.7);
+      tl.set("#e2", { opacity: 0 }, 39.6);
+      tl.fromTo("#e2", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 48.6);
+      morpheSort("#i1", 52.0);
+      rentre("#k1", 52.05);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
