@@ -5,33 +5,261 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .ecran { position: absolute; left: 140px; right: 140px; top: 310px; border-radius: 30px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.3); box-shadow: 0 24px 70px rgba(0,0,0,0.4); background: #000; }
+      .ecran img { display: block; width: 100%; }
+      .zone-calc { position: absolute; left: 110px; right: 110px; top: 310px; }
+      .calc { position: relative; padding: 30px 40px; white-space: nowrap; }
+      .calc-ligne { display: flex; justify-content: space-between; align-items: baseline; font-size: 36px; font-weight: 600; padding: 9px 0; }
+      .calc-ligne b { font-weight: 800; font-variant-numeric: tabular-nums; }
+      .calc-ligne small { font-size: 24px; font-weight: 700; margin-left: 10px; padding: 3px 12px; border-radius: 999px; background: rgba(142,197,255,0.3); }
+      .calc-ca { font-size: 40px; }
+      .calc-ca b { font-size: 48px; }
+      .moins { color: rgba(255,255,255,0.75); }
+      .calc-trait { height: 3px; margin: 10px 0 6px; background: rgba(255,255,255,0.6); border-radius: 2px; transform-origin: 0 50%; }
+      .calc-reste { font-size: 40px; }
+      .calc-reste b { font-size: 56px; }
+      .bilan-ligne { display: flex; justify-content: space-between; font-size: 36px; font-weight: 600; padding: 8px 0; }
+      .bilan-ligne b { font-weight: 800; font-variant-numeric: tabular-nums; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-29</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">chiffres Black Friday</div>
+    <!--
+      Montage « mes chiffres du Black Friday », DA Apple épurée sans son,
+      mais avec du motion design sur les chiffres (demande de l'utilisateur) :
+      pour chacun des 4 shops, la capture Shopify (recadrée, nom de boutique,
+      icône, commandes et taux masqués en noir) puis le calcul ligne à ligne
+      CA − pub − coût produits − frais Shopify/URSSAF = dans ma poche, et le
+      bilan à la fin. Tous les chiffres sont ceux qu'il dit.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="84.10" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="84.10"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="84.10" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="84.10" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- Accroche -->
+      <div class="clip" id="s0" data-start="0" data-duration="6.80" data-track-index="1">
+        <div class="ile" id="i0">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 10 H20 M9 3 V7 M15 3 V7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mes chiffres du Black Friday</div><div class="ile-sous" id="i0s">4 shops · 27 – 30 nov.</div></div>
         </div>
       </div>
+
+      <!-- Shop 1 -->
+      <div class="clip" id="shop1" data-start="21.00" data-duration="11.90" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 9 L5.5 4 H18.5 L20 9 Z M5 9 V20 H19 V9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre"><span class="ile-etape">1/4</span>Shop 1</div><div class="ile-sous">27 – 30 nov.</div></div>
+        </div>
+        <div class="ecran" id="cap1"><img src="assets/ventes-13.png" alt="Shopify, shop 1, 27–30 nov." /></div>
+        <div class="zone-calc">
+          <div class="carte-apple calc" id="k1">
+            <div class="calc-ligne calc-ca" id="ca1"><span>Chiffre d'affaires</span><b><span id="cav1">0</span> €</b></div>
+            <div class="calc-ligne" id="p1"><span>Pub</span><b class="moins">− <span id="pv1">0</span> €</b></div>
+            <div class="calc-ligne" id="d1"><span>Coût produits</span><b class="moins">− <span id="dv1">0</span> €</b></div>
+              <div class="calc-ligne" id="f1"><span>Frais Shopify + URSSAF</span><b class="moins">−</b></div>
+            <div class="calc-trait" id="t1"></div>
+            <div class="calc-ligne calc-reste" id="r1"><span>Dans ma poche</span><b style="color: #7ee2a0">≈ + <span id="rv1">0</span> €</b></div>
+          </div>
+        </div>
+      </div>
+      <!-- Shop 2 -->
+      <div class="clip" id="shop2" data-start="33.10" data-duration="10.30" data-track-index="1">
+        <div class="ile" id="i2">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 9 L5.5 4 H18.5 L20 9 Z M5 9 V20 H19 V9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre"><span class="ile-etape">2/4</span>Shop 2</div><div class="ile-sous">27 – 30 nov.</div></div>
+        </div>
+        <div class="ecran" id="cap2"><img src="assets/ventes-16.png" alt="Shopify, shop 2, 27–30 nov." /></div>
+        <div class="zone-calc">
+          <div class="carte-apple calc" id="k2">
+            <div class="calc-ligne calc-ca" id="ca2"><span>Chiffre d'affaires</span><b><span id="cav2">0</span> €</b></div>
+            <div class="calc-ligne" id="p2"><span>Pub</span><b class="moins">− <span id="pv2">0</span> €</b></div>
+            <div class="calc-ligne" id="d2"><span>Coût produits</span><b class="moins">− <span id="dv2">0</span> €</b></div>
+              <div class="calc-ligne" id="f2"><span>Frais Shopify + URSSAF</span><b class="moins">−</b></div>
+            <div class="calc-trait" id="t2"></div>
+            <div class="calc-ligne calc-reste" id="r2"><span>Dans ma poche</span><b style="color: #7ee2a0">+ <span id="rv2">0</span> €</b></div>
+          </div>
+        </div>
+      </div>
+      <!-- Shop 3 -->
+      <div class="clip" id="shop3" data-start="43.70" data-duration="11.90" data-track-index="1">
+        <div class="ile" id="i3">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 9 L5.5 4 H18.5 L20 9 Z M5 9 V20 H19 V9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre"><span class="ile-etape">3/4</span>Shop 3</div><div class="ile-sous">27 – 30 nov.</div></div>
+        </div>
+        <div class="ecran" id="cap3"><img src="assets/ventes-15.png" alt="Shopify, shop 3, 27–30 nov." /></div>
+        <div class="zone-calc">
+          <div class="carte-apple calc" id="k3">
+            <div class="calc-ligne calc-ca" id="ca3"><span>Chiffre d'affaires</span><b><span id="cav3">0</span> €</b></div>
+            <div class="calc-ligne" id="p3"><span>Pub</span><b class="moins">− <span id="pv3">0</span> €</b></div>
+            <div class="calc-ligne" id="d3"><span>Coût produits</span><b class="moins">− <span id="dv3">0</span> €</b></div>
+              <div class="calc-ligne" id="f3"><span>Frais Shopify + URSSAF</span><b class="moins">−</b></div>
+            <div class="calc-trait" id="t3"></div>
+            <div class="calc-ligne calc-reste" id="r3"><span>Dans ma poche</span><b style="color: #ff8a80">− <span id="rv3">0</span> €</b></div>
+          </div>
+        </div>
+      </div>
+      <!-- Shop 4 -->
+      <div class="clip" id="shop4" data-start="55.80" data-duration="10.00" data-track-index="1">
+        <div class="ile" id="i4">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 9 L5.5 4 H18.5 L20 9 Z M5 9 V20 H19 V9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre"><span class="ile-etape">4/4</span>Shop 4</div><div class="ile-sous">27 – 30 nov.</div></div>
+        </div>
+        <div class="ecran" id="cap4"><img src="assets/ventes-14.png" alt="Shopify, shop 4, 27–30 nov." /></div>
+        <div class="zone-calc">
+          <div class="carte-apple calc" id="k4">
+            <div class="calc-ligne calc-ca" id="ca4"><span>Chiffre d'affaires</span><b><span id="cav4">0</span> €</b></div>
+            <div class="calc-ligne" id="p4"><span>Pub <small>SEO</small></span><b class="moins">− <span id="pv4">0</span> €</b></div>
+            <div class="calc-ligne" id="d4"><span>Coût produits</span><b class="moins">− <span id="dv4">0</span> €</b></div>
+            <div class="calc-trait" id="t4"></div>
+            <div class="calc-ligne calc-reste" id="r4"><span>Dans ma poche</span><b style="color: #7ee2a0">+ <span id="rv4">0</span> €</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Le bilan -->
+      <div class="clip" id="bilan" data-start="65.90" data-duration="6.10" data-track-index="1">
+        <div class="ile" id="i5">
+          <div class="ile-bloc"><div class="ile-titre">Au total</div><div class="ile-sous">ce qu'il me reste du Black Friday</div></div>
+        </div>
+        <div class="zone-calc">
+          <div class="carte-apple calc" id="k5">
+            <div class="bilan-ligne"><span>Shop 1</span><b style="color: #7ee2a0">≈ + 30 €</b></div>
+            <div class="bilan-ligne"><span>Shop 2</span><b style="color: #7ee2a0">+ 50 €</b></div>
+            <div class="bilan-ligne"><span>Shop 3</span><b style="color: #ff8a80">− 120 €</b></div>
+            <div class="bilan-ligne"><span>Shop 4</span><b style="color: #7ee2a0">+ 170 €</b></div>
+            <div class="calc-trait" id="t5"></div>
+            <div class="calc-ligne calc-reste"><span>Total</span><b style="color: #7ee2a0"><span id="tot">0</span> €</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fin : la transparence -->
+      <div class="clip" id="s6" data-start="79.80" data-duration="4.30" data-track-index="1">
+        <div class="ile" id="i6">
+          <div class="ile-bloc"><div class="ile-titre">La transparence</div><div class="ile-sous">le CA seul, ça sert à rien</div></div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="84.10" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      const prises = [0, 6.8, 21.0, 33.1, 43.7, 55.8, 65.9, 72.0, 84.1];
+      prises.slice(0, -1).forEach((debut, i) => {
+        const base = i % 2 ? 1.04 : 1.0;
+        tl.fromTo("#rush", { scale: base }, { scale: base + 0.015, duration: prises[i + 1] - debut, ease: "none", immediateRender: false }, debut);
+      });
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 200, opacity: 0, filter: "blur(14px)", scale: 0.94 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 100, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+      function ligne(sel, t) {
+        tl.fromTo(sel, { opacity: 0, x: -24, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, t);
+      }
+      function compte(sel, a, t, duree) {
+        const o = { v: 0 };
+        tl.fromTo(o, { v: 0 }, { v: a, duration: duree, ease: "power2.out", onUpdate() {
+          document.querySelector(sel).textContent = Math.round(o.v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        } }, t);
+      }
+
+      /* Accroche */
+      morpheEntre("#i0", 0.15);
+      tl.to("#i0s", { opacity: 0, filter: "blur(6px)", duration: 0.15 }, 4.3);
+      tl.call(() => { document.getElementById("i0s").textContent = "dans ma poche : moins que le RSA"; }, null, 4.45);
+      tl.to("#i0s", { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 4.46);
+      morpheSort("#i0", 6.35);
+
+      /* Shop 1 */
+      morpheEntre("#i1", 21.10);
+      sortDuBas("#cap1", 21.40);
+      tl.to("#cap1", { scale: 0.62, y: -40, opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, 24.40);
+      sortDuBas("#k1", 24.75);
+      compte("#cav1", 1270, 24.80, 0.6);
+      tl.set(["#p1", "#d1", "#t1", "#r1", "#f1"], { opacity: 0 }, 21.00);
+      ligne("#p1", 25.20); compte("#pv1", 550, 25.20, 0.5);
+      ligne("#d1", 26.85); compte("#dv1", 450, 26.85, 0.5);
+      ligne("#f1", 29.22);
+      tl.fromTo("#t1", { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 31.60);
+      ligne("#r1", 32.00); compte("#rv1", 30, 32.00, 0.6);
+      morpheSort("#i1", 32.45);
+      rentre("#k1", 32.50);
+      /* Shop 2 */
+      morpheEntre("#i2", 33.20);
+      sortDuBas("#cap2", 33.50);
+      tl.to("#cap2", { scale: 0.62, y: -40, opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, 35.16);
+      sortDuBas("#k2", 35.51);
+      compte("#cav2", 770, 35.56, 0.6);
+      tl.set(["#p2", "#d2", "#t2", "#r2", "#f2"], { opacity: 0 }, 33.10);
+      ligne("#p2", 35.96); compte("#pv2", 350, 35.96, 0.5);
+      ligne("#d2", 36.97); compte("#dv2", 250, 36.97, 0.5);
+      ligne("#f2", 38.60);
+      tl.fromTo("#t2", { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 41.29);
+      ligne("#r2", 41.69); compte("#rv2", 50, 41.69, 0.6);
+      morpheSort("#i2", 42.95);
+      rentre("#k2", 43.00);
+      /* Shop 3 */
+      morpheEntre("#i3", 43.80);
+      sortDuBas("#cap3", 44.10);
+      tl.to("#cap3", { scale: 0.62, y: -40, opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, 47.19);
+      sortDuBas("#k3", 47.54);
+      compte("#cav3", 110, 47.59, 0.6);
+      tl.set(["#p3", "#d3", "#t3", "#r3", "#f3"], { opacity: 0 }, 43.70);
+      ligne("#p3", 47.99); compte("#pv3", 170, 47.99, 0.5);
+      ligne("#d3", 49.31); compte("#dv3", 42, 49.31, 0.5);
+      ligne("#f3", 52.30);
+      tl.fromTo("#t3", { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 53.90);
+      ligne("#r3", 54.30); compte("#rv3", 120, 54.30, 0.6);
+      morpheSort("#i3", 55.15);
+      rentre("#k3", 55.20);
+      /* Shop 4 */
+      morpheEntre("#i4", 55.90);
+      sortDuBas("#cap4", 56.20);
+      tl.to("#cap4", { scale: 0.62, y: -40, opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, 58.84);
+      sortDuBas("#k4", 59.19);
+      compte("#cav4", 400, 59.24, 0.6);
+      tl.set(["#p4", "#d4", "#t4", "#r4"], { opacity: 0 }, 55.80);
+      ligne("#p4", 59.64); compte("#pv4", 0, 59.64, 0.5);
+      ligne("#d4", 62.58); compte("#dv4", 70, 62.58, 0.5);
+      tl.fromTo("#t4", { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 64.09);
+      ligne("#r4", 64.49); compte("#rv4", 170, 64.49, 0.6);
+      morpheSort("#i4", 65.35);
+      rentre("#k4", 65.40);
+
+      /* Bilan */
+      morpheEntre("#i5", 66.0);
+      sortDuBas("#k5", 66.1);
+      tl.fromTo("#k5 .bilan-ligne", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.15, ease: "power2.out" }, 66.3);
+      tl.fromTo("#t5", { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 67.0);
+      compte("#tot", 260, 67.1, 0.8);
+      morpheSort("#i5", 71.55);
+      rentre("#k5", 71.6);
+
+      /* Transparence */
+      morpheEntre("#i6", 79.9);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
