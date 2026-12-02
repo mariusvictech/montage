@@ -5,33 +5,91 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .photo-dm { position: absolute; left: 70px; right: 70px; top: 200px; border-radius: 40px; overflow: hidden; background: #fff; border: 1.5px solid rgba(255,255,255,0.4); box-shadow: 0 30px 90px rgba(0,0,0,0.45); }
+      .photo-dm img { display: block; width: 100%; }
+      .zone-bas { position: absolute; left: 100px; right: 100px; top: 310px; display: flex; justify-content: center; }
+      .avatar-g { width: 110px; height: 110px; border-radius: 50%; overflow: hidden; flex: none; border: 2px solid rgba(255,255,255,0.7); }
+      .avatar-g img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-31</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      Montage « faites attention à qui vous prenez les accompagnements ».
+      L'utilisateur a déjà fait les cuts : le rush est gardé tel quel.
+      DA Apple épurée, aucun son. La capture du DM (nom et pseudo masqués en
+      blanc) en très grand quand il parle des messages reçus ; un seul motion
+      design discret sur Gaspard Grosjean (vraie équipe, vrais coachs).
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.45" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="41.45"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="41.45" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="41.45" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- La capture du DM, en grand -->
+      <div class="clip" id="s-dm" data-start="11.20" data-duration="6.40" data-track-index="1">
+        <div class="photo-dm" id="dm"><img src="assets/photo-messages-flou.png" alt="Message reçu : « Salut tu fais de l'accompagnement »" /></div>
+      </div>
+
+      <!-- Gaspard Grosjean -->
+      <div class="clip" id="s-gaspard" data-start="19.10" data-duration="5.80" data-track-index="1">
+        <div class="ile" id="i1">
+          <div class="ile-bloc"><div class="ile-titre">Pour te faire accompagner</div><div class="ile-sous">va voir des vrais</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k1" style="position: relative; display: flex; align-items: center; gap: 24px; padding: 26px 38px">
+            <div class="avatar-g"><img src="assets/gaspard.jpg" alt="Gaspard Grosjean" /></div>
+            <div>
+              <div class="carte-apple-titre">Gaspard Grosjean</div>
+              <div style="font-size: 30px; color: rgba(255,255,255,0.8); margin-top: 6px" id="l1">une vraie équipe</div>
+              <div style="font-size: 30px; color: rgba(255,255,255,0.8)" id="l2">des vrais coachs</div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="41.45" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 200, opacity: 0, filter: "blur(14px)", scale: 0.94 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 100, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+
+      /* Le DM */
+      sortDuBas("#dm", 11.3);
+      rentre("#dm", 17.2);
+
+      /* Gaspard */
+      morpheEntre("#i1", 19.2);
+      sortDuBas("#k1", 20.9);
+      tl.set(["#l1", "#l2"], { opacity: 0 }, 19.1);
+      tl.fromTo("#l1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 22.5);
+      tl.fromTo("#l2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 23.8);
+      morpheSort("#i1", 24.45);
+      rentre("#k1", 24.5);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
