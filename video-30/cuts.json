@@ -1,0 +1,74 @@
+{
+  "source": "/home/user/montage/video-30/assets/rush.MOV",
+  "duration": 58.631,
+  "kept": 54.633,
+  "removed": 3.998,
+  "cuts": 14,
+  "voiceLevelDb": -17.3,
+  "thresholdDb": -39.3,
+  "minSilence": 0.25,
+  "breath": 0.05,
+  "retires": [],
+  "segments": [
+    {
+      "start": 0,
+      "end": 7.567
+    },
+    {
+      "start": 7.767,
+      "end": 9
+    },
+    {
+      "start": 9.3,
+      "end": 12.733
+    },
+    {
+      "start": 13.167,
+      "end": 15.767
+    },
+    {
+      "start": 15.933,
+      "end": 18.067
+    },
+    {
+      "start": 18.367,
+      "end": 26.233
+    },
+    {
+      "start": 26.5,
+      "end": 34.533
+    },
+    {
+      "start": 34.767,
+      "end": 35.933
+    },
+    {
+      "start": 36.167,
+      "end": 41.233
+    },
+    {
+      "start": 41.7,
+      "end": 42.433
+    },
+    {
+      "start": 42.767,
+      "end": 47.433
+    },
+    {
+      "start": 47.667,
+      "end": 50.267
+    },
+    {
+      "start": 50.433,
+      "end": 51.667
+    },
+    {
+      "start": 51.967,
+      "end": 53.833
+    },
+    {
+      "start": 54.1,
+      "end": 58.533
+    }
+  ]
+}

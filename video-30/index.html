@@ -5,33 +5,143 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone-bas { position: absolute; left: 100px; right: 100px; top: 310px; display: flex; justify-content: center; }
+      .jours { display: flex; gap: 16px; }
+      .jour-c { width: 150px; padding: 18px 0; border-radius: 26px; text-align: center; background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.25); }
+      .jour-c b { display: block; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+      .jour-c span { display: block; margin-top: 10px; font-size: 32px; font-weight: 800; }
+      .budget { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; font-size: 32px; font-weight: 700; }
+      .budget-x { padding: 6px 18px; border-radius: 999px; background: rgba(255,138,128,0.85); color: #fff; font-weight: 800; }
+      .base { display: flex; align-items: flex-end; gap: 40px; }
+      .base-col { text-align: center; }
+      .base-barre { width: 150px; border-radius: 18px 18px 8px 8px; transform-origin: 50% 100%; margin: 0 auto; }
+      .base-nb { margin-top: 12px; font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .base-nom { font-size: 26px; font-weight: 600; color: rgba(255,255,255,0.8); }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-30</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      Montage « ce que j'ai appris du Black Friday », DA Apple épurée :
+      aucun son, le début en cuts + sous-titres. Deux motion design :
+      le budget ×2 qui donne 0 vente vendredi et samedi puis le retour au
+      budget d'avant, et la base mail Klaviyo (la sienne : 50 contacts,
+      mise 3 semaines avant). À vérifier : « 500 000 mails » tel que
+      whisper l'entend.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="54.63" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="54.63"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="54.63" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="54.63" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- Motion 1 : le budget ×2 et les deux jours à zéro -->
+      <div class="clip" id="s1" data-start="9.80" data-duration="20.30" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 18 L10 12 L13 15 L20 8 M15 8 H20 V13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Erreur n°1</div><div class="ile-sous">doubler le budget juste avant</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k1" style="position: relative; padding: 28px 34px">
+            <div class="budget"><span>Budget pub</span><span class="budget-x" id="x2">× 2</span><span id="retour" style="opacity: 0; color: #7ee2a0">→ budget d'avant</span></div>
+            <div class="jours">
+              <div class="jour-c" id="j1"><b>Jeu.</b><span>× 2</span></div>
+              <div class="jour-c" id="j2"><b>Ven.</b><span style="color: #ff8a80">0 vente</span></div>
+              <div class="jour-c" id="j3"><b>Sam.</b><span style="color: #ff8a80">0 vente</span></div>
+              <div class="jour-c" id="j4"><b>Après</b><span style="color: #7ee2a0">ça reprend</span></div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Motion 2 : la base mail Klaviyo -->
+      <div class="clip" id="s2" data-start="30.50" data-duration="18.00" data-track-index="1">
+        <div class="ile" id="i2">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M3.5 7 L12 13 L20.5 7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">À mettre en place 6 mois avant</div><div class="ile-sous">Klaviyo et la base mail</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k2" style="position: relative; padding: 30px 46px">
+            <div class="base">
+              <div class="base-col" id="c1">
+                <div class="base-barre" id="b1" style="height: 300px; background: linear-gradient(180deg, #7ee2a0, #34c759)"></div>
+                <div class="base-nb">500 000</div>
+                <div class="base-nom">mails · + de 20 %</div>
+              </div>
+              <div class="base-col" id="c2">
+                <div class="base-barre" id="b2" style="height: 10px; background: #ff8a80"></div>
+                <div class="base-nb"><span id="n50">0</span></div>
+                <div class="base-nom">ma base · 3 sem. avant</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="54.63" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      const prises = [0, 9.8, 30.5, 48.5, 54.63];
+      prises.slice(0, -1).forEach((debut, i) => {
+        const base = i % 2 ? 1.04 : 1.0;
+        tl.fromTo("#rush", { scale: base }, { scale: base + 0.015, duration: prises[i + 1] - debut, ease: "none", immediateRender: false }, debut);
+      });
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 200, opacity: 0, filter: "blur(14px)", scale: 0.94 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 100, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+      function apparait(sel, t) {
+        tl.fromTo(sel, { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, t);
+      }
+
+      /* Motion 1 */
+      morpheEntre("#i1", 9.9);
+      sortDuBas("#k1", 11.0);
+      tl.set(["#j1", "#j2", "#j3", "#j4"], { opacity: 0 }, 9.8);
+      tl.fromTo("#x2", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 12.0);
+      apparait("#j1", 17.6);
+      apparait("#j2", 18.9);
+      apparait("#j3", 22.4);
+      tl.to("#x2", { opacity: 0.3, duration: 0.3 }, 24.2);
+      tl.fromTo("#retour", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 24.3);
+      apparait("#j4", 25.3);
+      morpheSort("#i1", 29.65);
+      rentre("#k1", 29.7);
+
+      /* Motion 2 */
+      morpheEntre("#i2", 30.6);
+      sortDuBas("#k2", 34.4);
+      tl.set(["#c1", "#c2"], { opacity: 0 }, 30.5);
+      apparait("#c1", 35.1);
+      tl.fromTo("#b1", { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: "power2.out" }, 35.2);
+      apparait("#c2", 45.1);
+      tl.fromTo("#b2", { scaleY: 0 }, { scaleY: 1, duration: 0.5 }, 45.2);
+      const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: 50, duration: 0.6, ease: "power2.out", onUpdate() { document.getElementById("n50").textContent = Math.round(o.v); } }, 47.6);
+      morpheSort("#i2", 48.05);
+      rentre("#k2", 48.1);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
