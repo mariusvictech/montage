@@ -1,0 +1,34 @@
+{
+  "source": "/home/user/montage/video-32/assets/rush.MOV",
+  "duration": 19.134,
+  "kept": 18.267,
+  "removed": 0.867,
+  "cuts": 4,
+  "voiceLevelDb": -19.4,
+  "thresholdDb": -41.4,
+  "minSilence": 0.25,
+  "breath": 0.05,
+  "retires": [],
+  "segments": [
+    {
+      "start": 0,
+      "end": 5.833
+    },
+    {
+      "start": 6.033,
+      "end": 12.9
+    },
+    {
+      "start": 13.033,
+      "end": 14.6
+    },
+    {
+      "start": 14.8,
+      "end": 16.667
+    },
+    {
+      "start": 17,
+      "end": 19.133
+    }
+  ]
+}

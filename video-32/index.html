@@ -5,33 +5,64 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-32</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      Montage « obsédé par l'e-commerce, même avec le Bali belly », DA Apple
+      épurée : aucun son, cuts + sous-titres, une seule île discrète quand
+      il dit ce qu'il a, et une à la fin pour décembre et 2027.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.22" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="18.22"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="18.22" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="18.22" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <div class="clip" id="s1" data-start="4.40" data-duration="4.90" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 3 C8 3 6 6 6 9 V14 L4 17 H20 L18 14 V9 C18 6 16 3 12 3 Z M10 20 H14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Bali belly</div><div class="ile-sous" id="i1s">cloué au lit</div></div>
         </div>
       </div>
+
+      <div class="clip" id="s2" data-start="13.60" data-duration="4.62" data-track-index="1">
+        <div class="ile" id="i2">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 10 H20 M9 3 V7 M15 3 V7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mes résultats</div><div class="ile-sous">décembre · et 2027</div></div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="18.22" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+
+      morpheEntre("#i1", 4.5);
+      tl.to("#i1s", { opacity: 0, filter: "blur(6px)", duration: 0.15 }, 6.7);
+      tl.call(() => { document.getElementById("i1s").textContent = "et je pense qu'à mes shops"; }, null, 6.85);
+      tl.to("#i1s", { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 6.86);
+      morpheSort("#i1", 8.85);
+
+      morpheEntre("#i2", 13.7);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
