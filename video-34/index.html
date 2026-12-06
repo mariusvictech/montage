@@ -5,33 +5,109 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .grille { position: absolute; left: 60px; right: 60px; top: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .grille .cap { border-radius: 24px; overflow: hidden; background: #fff; border: 1.5px solid rgba(255,255,255,0.4); box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+      .grille .cap { height: 230px; position: relative; }
+      .grille .cap img { display: block; width: 100%; }
+      .grille .montant-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; background: linear-gradient(to top, rgba(255,255,255,0.97) 60%, rgba(255,255,255,0)); color: #111; font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .zone-bas { position: absolute; left: 100px; right: 100px; top: 310px; display: flex; justify-content: center; }
+      .avatar-g { width: 110px; height: 110px; border-radius: 50%; overflow: hidden; flex: none; border: 2px solid rgba(255,255,255,0.7); }
+      .avatar-g img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-34</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      Montage « ceux qui vendent des formations à 10–20 k€ de CA ne sont pas
+      crédibles », DA Apple épurée : aucun son, cuts + sous-titres.
+      Deux interventions : les 4 captures Shopify de novembre (aucun nom de
+      boutique) quand il dit « environ 10 000 de CA le mois dernier », et
+      la carte Gaspard (connaît toutes les niches, de l'expérience).
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="49.17" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="49.17"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="49.17" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="49.17" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- Le mois dernier : ~10 000 € de CA -->
+      <div class="clip" id="s1" data-start="8.60" data-duration="6.00" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 10 H20 M9 3 V7 M15 3 V7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Novembre · ≈ <span id="ca">0</span> € de CA</div><div class="ile-sous" id="i1s">mes 4 shops</div></div>
+        </div>
+        <div class="grille" id="g">
+          <div class="cap"><img src="assets/capture-1.png" alt="Shop, novembre : 194,80 €" /><div class="montant-cap">194,80 €</div></div>
+          <div class="cap"><img src="assets/capture-2.png" alt="Shop, novembre : 1 629,40 € de ventes brutes" /><div class="montant-cap">1 629,40 €</div></div>
+          <div class="cap"><img src="assets/capture-3.png" alt="Shop, novembre : 3 321,50 €" /><div class="montant-cap">3 321,50 €</div></div>
+          <div class="cap"><img src="assets/capture-4.png" alt="Shop, novembre : 5 296,14 €" /><div class="montant-cap">5 296,14 €</div></div>
         </div>
       </div>
+
+      <!-- Gaspard -->
+      <div class="clip" id="s2" data-start="34.40" data-duration="12.00" data-track-index="1">
+        <div class="ile" id="i2">
+          <div class="ile-bloc"><div class="ile-titre">Lui, il a de l'expérience</div><div class="ile-sous">toutes les niches de la Terre</div></div>
+        </div>
+        <div class="zone-bas">
+          <div class="carte-apple" id="k2" style="position: relative; display: flex; align-items: center; gap: 24px; padding: 26px 38px">
+            <div class="avatar-g"><img src="assets/gaspard.jpg" alt="Gaspard Grosjean" /></div>
+            <div>
+              <div class="carte-apple-titre">Gaspard Grosjean</div>
+              <div style="font-size: 30px; color: rgba(255,255,255,0.8); margin-top: 6px" id="l1">connaît toutes les niches</div>
+              <div style="font-size: 30px; color: rgba(255,255,255,0.8)" id="l2">les a déjà faites, lui ou ses associés</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="49.17" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 200, opacity: 0, filter: "blur(14px)", scale: 0.94 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 100, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+
+      /* Novembre */
+      morpheEntre("#i1", 8.7);
+      tl.fromTo("#g .cap", { y: 120, opacity: 0, filter: "blur(12px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, stagger: 0.18, ease: "expo.out" }, 9.0);
+      const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: 10000, duration: 1.0, ease: "power2.out", onUpdate() {
+        document.getElementById("ca").textContent = Math.round(o.v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      } }, 10.2);
+      morpheSort("#i1", 14.15);
+      rentre("#g", 14.2);
+
+      /* Gaspard */
+      morpheEntre("#i2", 34.5);
+      sortDuBas("#k2", 35.4);
+      tl.set(["#l1", "#l2"], { opacity: 0 }, 34.4);
+      tl.fromTo("#l1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 37.0);
+      tl.fromTo("#l2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 43.4);
+      morpheSort("#i2", 45.95);
+      rentre("#k2", 46.0);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
