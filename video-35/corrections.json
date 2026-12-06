@@ -4,11 +4,12 @@
   { "i": 21, "texte": "une" },
   { "i": 52, "texte": "Search," },
   { "i": 70, "texte": "Search," },
-  { "i": 129, "texte": "Claude" },
-  { "i": 162, "texte": "Search," },
-  { "i": 211, "texte": "es" },
-  { "i": 212, "texte": "chez" },
-  { "i": 213, "texte": "Gaspard" },
-  { "i": 214, "texte": "Grosjean," },
-  { "i": 215, "texte": "" }
+  { "i": 131, "texte": "Search," },
+  { "i": 164, "texte": "ça" },
+  { "i": 185, "texte": "Search," },
+  { "i": 233, "texte": "Gaspard" },
+  { "i": 234, "texte": "Grosjean," },
+  { "i": 235, "texte": "" },
+  { "i": 246, "texte": "du" },
+  { "i": 247, "texte": "" }
 ]

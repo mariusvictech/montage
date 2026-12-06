@@ -49,14 +49,15 @@
       Google qui explique ce qu'est une annonce Search (texte) face à
       Shopping (images) ; l'exemple des chaises (la Search en texte ne
       montre pas le design, Shopping montre 4 chaises de styles différents
-      à comparer) ; plus dur à paramétrer (Claude + SEMrush) ; pas besoin
+      à comparer) ; la nuance : un produit technique, la Search est très
+      puissante ; plus dur à paramétrer (Claude + SEMrush) ; pas besoin
       du GMC. Chaises et annonces dessinées, sans marque ni prix inventés.
     -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="46.90" data-width="1080" data-height="1920">
-      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="46.90"></video>
-      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="46.90" data-volume="1"></audio>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51.70" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="51.70"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="51.70" data-volume="1"></audio>
 
-      <div class="clip" id="voile" data-start="0" data-duration="46.90" data-track-index="0">
+      <div class="clip" id="voile" data-start="0" data-duration="51.70" data-track-index="0">
         <div class="voile-apple"></div>
       </div>
 
@@ -95,7 +96,7 @@
       </div>
 
       <!-- 2 — Inconvénient 1 : pas pour les produits visuels (les chaises) -->
-      <div class="clip" id="s2" data-start="10.15" data-duration="15.95" data-track-index="1">
+      <div class="clip" id="s2" data-start="10.15" data-duration="15.90" data-track-index="1">
         <div class="ile" id="i2">
           <div class="ile-bloc"><div class="ile-titre"><span class="ile-etape">1/2</span>Pas pour tous les produits</div><div class="ile-sous" id="i2s">un produit visuel marche mal</div></div>
         </div>
@@ -119,8 +120,29 @@
         </div>
       </div>
 
+      <!-- 2b — La nuance : produit technique, la Search est très puissante -->
+      <div class="clip" id="s2b" data-start="26.05" data-duration="4.75" data-track-index="1">
+        <div class="ile" id="i2b">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M13 2 L5 13 H11 L10 22 L19 10 H13 Z" fill="#7ee2a0"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mais : produit technique ?</div><div class="ile-sous" id="i2bs">pas besoin de comparer les photos</div></div>
+        </div>
+        <div class="zone">
+          <div class="google" id="g2b">
+            <div class="barre-rech"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#5f6368" stroke-width="2"/><path d="M15 15 L20 20" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"/></svg><span id="q2b"></span><span class="curseur"></span></div>
+            <div class="resultat" id="ann2b">
+              <div class="sponso">Sponsorisé</div>
+              <div class="url">www.ta-boutique.fr</div>
+              <div class="titre-ann">Câble USB-C 100 W – 2 m – charge rapide</div>
+              <div class="desc-ann">Compatible ordinateur, tablette, téléphone…</div>
+              <div class="cadre" id="cad2b"></div>
+              <div class="etiq" id="et2b" style="background: #34a853">SEARCH · très puissant</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 3 — Inconvénient 2 : plus dur à paramétrer -->
-      <div class="clip" id="s3" data-start="26.10" data-duration="7.35" data-track-index="1">
+      <div class="clip" id="s3" data-start="30.80" data-duration="7.35" data-track-index="1">
         <div class="ile" id="i3">
           <div class="ile-bloc"><div class="ile-titre"><span class="ile-etape">2/2</span>Plus dur à paramétrer</div><div class="ile-sous">qu'une Shopping</div></div>
         </div>
@@ -139,7 +161,7 @@
       </div>
 
       <!-- 4 — Avantage : pas besoin du GMC -->
-      <div class="clip" id="s4" data-start="33.45" data-duration="13.45" data-track-index="1">
+      <div class="clip" id="s4" data-start="38.15" data-duration="13.55" data-track-index="1">
         <div class="ile" id="i4">
           <svg class="ile-icone" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#7ee2a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div class="ile-bloc"><div class="ile-titre">Le gros avantage</div><div class="ile-sous">pas besoin de passer le GMC</div></div>
@@ -154,7 +176,7 @@
         </div>
       </div>
 
-      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="46.90" data-track-index="5"></div>
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="51.70" data-track-index="5"></div>
     </div>
 
     <script>
@@ -227,22 +249,34 @@
       morpheSort("#i2", 25.65);
       rentre("#g2", 25.7);
 
+      /* 2b — produit technique */
+      morpheEntre("#i2b", 26.1);
+      sortDuBas("#g2b", 26.3);
+      tl.set("#ann2b", { opacity: 0 }, 26.05);
+      tape("#q2b", "câble usb-c 100 w 2 m", 26.8, 0.9);
+      apparait("#ann2b", 27.8);
+      changeTexte("#i2bs", "là, la Search est très très puissante", 29.5);
+      tl.fromTo("#cad2b", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 29.8);
+      tl.fromTo("#et2b", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 }, 29.9);
+      morpheSort("#i2b", 30.35);
+      rentre("#g2b", 30.4);
+
       /* 3 — paramétrage */
-      morpheEntre("#i3", 26.15);
-      sortDuBas("#k3", 27.5);
-      tl.fromTo("#lien3", { strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 0.6 }, 29.8);
-      tl.to("#d-search", { scaleX: 0.85, duration: 0.8, ease: "power2.out" }, 31.6);
-      tl.to("#d-shop", { scaleX: 0.4, duration: 0.8, ease: "power2.out" }, 32.6);
-      morpheSort("#i3", 33.0);
-      rentre("#k3", 33.05);
+      morpheEntre("#i3", 30.85);
+      sortDuBas("#k3", 32.20);
+      tl.fromTo("#lien3", { strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 0.6 }, 34.50);
+      tl.to("#d-search", { scaleX: 0.85, duration: 0.8, ease: "power2.out" }, 36.30);
+      tl.to("#d-shop", { scaleX: 0.4, duration: 0.8, ease: "power2.out" }, 37.30);
+      morpheSort("#i3", 37.70);
+      rentre("#k3", 37.75);
 
       /* 4 — GMC */
-      morpheEntre("#i4", 33.5);
-      sortDuBas("#k4", 37.2);
-      tl.set(["#r1", "#r2", "#r3"], { opacity: 0 }, 33.45);
-      apparait("#r1", 38.6);
-      apparait("#r2", 40.9);
-      apparait("#r3", 42.6);
+      morpheEntre("#i4", 38.20);
+      sortDuBas("#k4", 41.90);
+      tl.set(["#r1", "#r2", "#r3"], { opacity: 0 }, 38.15);
+      apparait("#r1", 43.30);
+      apparait("#r2", 45.60);
+      apparait("#r3", 47.30);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
