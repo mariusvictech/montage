@@ -5,33 +5,481 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      #rush { transform-origin: 50% 45%; }
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone { position: absolute; left: 60px; right: 60px; top: 295px; display: flex; justify-content: center; }
+      .zone .carte-apple { position: relative; }
+      .vert { color: #7ee2a0; } .rouge { color: #ff8a80; } .bleu { color: #8ec5ff; }
+
+      /* A — la perte */
+      .perte { display: flex; align-items: center; gap: 30px; }
+      .perte-chiffres { font-weight: 900; font-size: 120px; letter-spacing: -0.05em; line-height: 1; color: #ff8a80; font-variant-numeric: tabular-nums; }
+      .perte-chiffres small { font-size: 60px; font-weight: 800; }
+      .perte-a { font-size: 34px; font-weight: 700; color: rgba(255,255,255,0.75); margin-top: 8px; }
+      .porte { position: relative; width: 170px; height: 170px; flex: none; }
+      .billet { position: absolute; left: 30px; top: 60px; width: 110px; height: 60px; border-radius: 10px; background: #7ee2a0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 34px; color: #12301e; opacity: 0; }
+
+      /* C — trop tard */
+      .piste-t { position: relative; height: 34px; border-radius: 17px; background: rgba(255,255,255,0.15); margin-top: 60px; }
+      .piste-t .rempli { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 17px; background: linear-gradient(90deg, #7ee2a0 0%, #7ee2a0 45%, #ff8a80 70%); transform-origin: 0 50%; }
+      .repere { position: absolute; top: -56px; bottom: -14px; width: 4px; background: #fff; border-radius: 2px; }
+      .repere span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 24px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #fff; color: #12160f; }
+      .ciseaux { position: absolute; top: -28px; width: 90px; height: 90px; opacity: 0; }
+      .tard { position: absolute; right: 0; top: -58px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; color: #ff8a80; opacity: 0; }
+
+      /* D — émotionnel */
+      .boutique { position: relative; width: 300px; height: 260px; margin: 0 auto; }
+      .boutique svg.b { width: 300px; height: 260px; }
+      .coeur { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -60px 0 0 -75px; opacity: 0; }
+
+      /* E / J — la règle */
+      .regle-ligne { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 31px; font-weight: 800; flex-wrap: nowrap; }
+      .pill-r { padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,0.14); opacity: 0; white-space: nowrap; }
+      .jauge-r { position: relative; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.14); margin-top: 70px; }
+      .jauge-r .pub { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 22px; background: #8ec5ff; transform-origin: 0 50%; }
+      .seuil { position: absolute; left: 80%; top: -62px; bottom: -10px; width: 4px; background: #ff8a80; border-radius: 2px; opacity: 0; }
+      .seuil span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 24px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #ff8a80; color: #2a0f0c; }
+      .etiq-pub { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 800; color: #0b1a2a; }
+      .stop { position: absolute; right: -10px; top: -20px; width: 120px; height: 120px; border-radius: 30px; background: #ff3b30; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 26px; opacity: 0; box-shadow: 0 12px 40px rgba(255,59,48,0.45); }
+      .stop svg { width: 54px; height: 54px; }
+
+      /* F / G — le site */
+      .site { width: 560px; height: 300px; margin: 0 auto; border-radius: 26px; background: #fbfbfa; overflow: hidden; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+      .site .nav { height: 46px; background: #ececea; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+      .site .nav i { width: 14px; height: 14px; border-radius: 50%; background: #c9c9c6; display: block; }
+      .site .bloc { position: absolute; border-radius: 12px; }
+      .badge { position: absolute; right: -24px; top: -24px; width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+      .badge svg { width: 54px; height: 54px; }
+
+      /* H — la boucle */
+      .boucle { position: relative; width: 860px; height: 330px; }
+      .etape { position: absolute; width: 330px; padding: 20px 22px; border-radius: 28px; background: rgba(255,255,255,0.14); font-size: 32px; font-weight: 800; display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+      .etape svg { width: 46px; height: 46px; flex: none; }
+      .fleches { position: absolute; left: 0; top: 0; width: 860px; height: 330px; }
+      .piece { position: absolute; left: 430px; top: 160px; width: 54px; height: 54px; border-radius: 50%; background: #ffd36e; color: #5a3d00; font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+
+      /* I — checklist + lancer */
+      .coche { display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 700; margin-top: 14px; opacity: 0.4; }
+      .coche .rond { width: 50px; height: 50px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; flex: none; }
+      .coche .rond svg { width: 30px; height: 30px; opacity: 0; }
+      .lancer { margin-top: 22px; height: 84px; border-radius: 42px; background: #34c759; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 34px; font-weight: 800; color: #fff; opacity: 0; position: relative; overflow: hidden; }
+      .lancer svg { width: 40px; height: 40px; }
+      .onde { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: rgba(255,255,255,0.5); opacity: 0; }
+
+      /* K — économiser */
+      .eco { display: flex; align-items: center; justify-content: center; gap: 40px; }
+      .tirelire { position: relative; width: 220px; height: 200px; }
+      .tirelire svg.t { width: 220px; height: 200px; }
+      .piece-e { position: absolute; left: 92px; top: -30px; width: 46px; height: 46px; border-radius: 50%; background: #ffd36e; color: #5a3d00; font-weight: 900; font-size: 26px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .eco-txt { font-size: 52px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+      .eco-txt em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 64px; color: #7ee2a0; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-37</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      video-37 « l'erreur qui m'a coûté 1 500 à 2 000 € : couper trop tard
+      son premier shop ». Demande : beaucoup de motion design, dynamique.
+      DA Apple (île + cartes de verre), sans son.
+      - perte 1 500 → 2 000 € (billets qui s'envolent) ;
+      - « couper trop tard » : une jauge qui dépasse le repère, ciseaux ;
+      - l'émotionnel sur le premier shop (cœur sur la boutique) ;
+      - LA règle Google Ads : dépense pub qui atteint 2 × la marge du
+        panier moyen → tu coupes (STOP) ;
+      - site impeccable vs site « pas très joli » ;
+      - la boucle : je change le site → je relance → je perds de l'argent ;
+      - détails, à fond, sûr de toi → lancer la campagne ;
+      - rappel : 2 × marge + 0 vente → tu coupes ; tirelire « économiser ».
+      Aucun chiffre en dehors de ceux qu'il donne (1 500, 2 000 €, 2 ×).
+      Transcript : « Sûr là on parle, si t'es en site » corrigé en
+      « sur là on parle, si ton site, il est impeccable » (à vérifier).
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.96" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="43.96"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="43.96" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="43.96" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- A — la perte -->
+      <div class="clip" id="sA" data-start="0" data-duration="4.10" data-track-index="1">
+        <div class="ile" id="iA">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z" fill="none" stroke="#ff8a80" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9 V14" stroke="#ff8a80" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="#ff8a80"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Une erreur</div><div class="ile-sous">quand j'ai commencé l'e-commerce</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kA" style="width: 860px; padding: 30px 44px">
+            <div class="perte">
+              <div class="porte" id="porte">
+                <svg viewBox="0 0 100 100" width="170" height="170"><rect x="8" y="26" width="84" height="62" rx="14" fill="#c9a27e"/><path d="M8 40 H92" stroke="#a8825e" stroke-width="4"/><rect x="62" y="48" width="30" height="22" rx="8" fill="#a8825e"/><circle cx="74" cy="59" r="4" fill="#ffd36e"/></svg>
+                <div class="billet">€</div><div class="billet">€</div><div class="billet">€</div><div class="billet">€</div>
+              </div>
+              <div>
+                <div class="perte-chiffres">−<span id="cA">0</span><small> €</small></div>
+                <div class="perte-a" id="aA">à <span class="rouge" style="font-weight: 900; font-size: 52px">2 000 €</span> perdus</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- B — écoute bien -->
+      <div class="clip" id="sB" data-start="4.10" data-duration="1.75" data-track-index="1">
+        <div class="ile" id="iB">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M7 9 A5 5 0 0 1 17 9 C 17 13, 13 13, 13 17 A3 3 0 0 1 7 17" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M10 9.5 A2 2 0 0 1 14 9.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Écoute bien</div><div class="ile-sous">pour ne pas faire la même</div></div>
+        </div>
+      </div>
+
+      <!-- C — couper trop tard -->
+      <div class="clip" id="sC" data-start="5.85" data-duration="2.00" data-track-index="1">
+        <div class="ile" id="iC">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="17" r="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M8.5 8.5 L20 18 M8.5 15.5 L20 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Couper <span class="rouge">trop tard</span></div><div class="ile-sous">son premier shop</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kC" style="width: 860px; padding: 40px 50px 50px">
+            <div class="piste-t">
+              <div class="rempli" id="rempliC"></div>
+              <div class="repere" style="left: 45%"><span>il fallait couper ici</span></div>
+              <div class="tard" id="tardC">trop tard</div>
+              <svg class="ciseaux" id="ciseauxC" viewBox="0 0 24 24" style="left: 76%"><circle cx="6" cy="7" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="17" r="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M8.5 8.5 L20 18 M8.5 15.5 L20 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D — l'émotionnel -->
+      <div class="clip" id="sD" data-start="7.85" data-duration="3.70" data-track-index="1">
+        <div class="ile" id="iD">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 20 C 4 14, 3 9, 6 6.5 C 8.5 4.5, 11 6, 12 8 C 13 6, 15.5 4.5, 18 6.5 C 21 9, 20 14, 12 20 Z" fill="#ff8a80"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Ton premier shop</div><div class="ile-sous" id="iDs">tu t'y attaches</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kD" style="width: 520px; padding: 26px 30px">
+            <div class="boutique">
+              <svg class="b" viewBox="0 0 100 90"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#8ec5ff"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#c4e0ff"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#8ec5ff"/><rect x="20" y="46" width="14" height="12" rx="2" fill="#dfe9f5"/><rect x="66" y="46" width="14" height="12" rx="2" fill="#dfe9f5"/></svg>
+              <svg class="coeur" id="coeurD" viewBox="0 0 24 24"><path d="M12 21 C 3 14.5, 2 9, 5.5 6 C 8.2 3.8, 11 5.5, 12 7.8 C 13 5.5, 15.8 3.8, 18.5 6 C 22 9, 21 14.5, 12 21 Z" fill="#ff5b6e"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E — la règle Google Ads -->
+      <div class="clip" id="sE" data-start="11.55" data-duration="7.05" data-track-index="1">
+        <div class="ile" id="iE">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M5 4 H15 L19 8 V20 H5 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8 11 H16 M8 15 H13" stroke="#8ec5ff" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">La règle <span class="bleu">Google Ads</span></div><div class="ile-sous" id="iEs">à respecter</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kE" style="width: 940px; padding: 30px 40px 40px">
+            <div class="regle-ligne">
+              <div class="pill-r" id="pE1">Pub dépensée</div>
+              <div class="pill-r" id="pE2" style="background: rgba(255,138,128,0.25)">= <span class="rouge">2×</span> la marge</div>
+              <div class="pill-r" id="pE3">du panier moyen</div>
+            </div>
+            <div class="jauge-r">
+              <div class="pub" id="pubE"></div>
+              <div class="etiq-pub" id="etqE">budget pub</div>
+              <div class="seuil" id="seuilE"><span>2 × marge</span></div>
+              <div class="stop" id="stopE"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="6" cy="17" r="3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8.5 8.5 L20 18 M8.5 15.5 L20 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>TU COUPES</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F — site impeccable -->
+      <div class="clip" id="sF" data-start="18.60" data-duration="2.30" data-track-index="1">
+        <div class="ile" id="iF">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#7ee2a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Si ton site est <span class="vert">impeccable</span></div><div class="ile-sous">la règle marche</div></div>
+        </div>
+        <div class="zone">
+          <div class="site" id="siteF" style="position: relative; overflow: visible">
+            <div style="position: absolute; inset: 0; border-radius: 26px; overflow: hidden">
+              <div class="nav"><i></i><i></i><i></i></div>
+              <div class="bloc" style="left: 24px; top: 70px; width: 250px; height: 200px; background: #dfe9f5"></div>
+              <div class="bloc fb" style="left: 296px; top: 80px; width: 230px; height: 30px; background: #2b2b2b"></div>
+              <div class="bloc fb" style="left: 296px; top: 126px; width: 170px; height: 18px; background: #c9c9c6"></div>
+              <div class="bloc fb" style="left: 296px; top: 156px; width: 200px; height: 18px; background: #c9c9c6"></div>
+              <div class="bloc fb" style="left: 296px; top: 206px; width: 200px; height: 54px; background: #34c759; border-radius: 27px"></div>
+            </div>
+            <div class="badge" id="badgeF" style="background: #34c759"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- G — mon site pas très joli -->
+      <div class="clip" id="sG" data-start="20.90" data-duration="4.00" data-track-index="1">
+        <div class="ile" id="iG">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M6 6 L18 18 M18 6 L6 18" stroke="#ff8a80" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mon erreur</div><div class="ile-sous" id="iGs">mon site</div></div>
+        </div>
+        <div class="zone">
+          <div class="site" id="siteG" style="position: relative; overflow: visible; background: #f0eee8">
+            <div style="position: absolute; inset: 0; border-radius: 26px; overflow: hidden">
+              <div class="nav" style="background: #d8d4c8"><i></i><i></i><i></i></div>
+              <div class="bloc g1" style="left: 24px; top: 70px; width: 250px; height: 200px; background: #cfd8c4"></div>
+              <div class="bloc g2" style="left: 296px; top: 80px; width: 230px; height: 30px; background: #6b6b6b"></div>
+              <div class="bloc g3" style="left: 296px; top: 126px; width: 170px; height: 18px; background: #c9c9c6"></div>
+              <div class="bloc g4" style="left: 296px; top: 156px; width: 200px; height: 18px; background: #c9c9c6"></div>
+              <div class="bloc g5" style="left: 296px; top: 206px; width: 200px; height: 54px; background: #b9a66a; border-radius: 6px"></div>
+            </div>
+            <div class="badge" id="badgeG" style="background: #ff3b30"><svg viewBox="0 0 24 24"><path d="M7 7 L17 17 M17 7 L7 17" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- H — la boucle qui coûte cher -->
+      <div class="clip" id="sH" data-start="24.90" data-duration="6.00" data-track-index="1">
+        <div class="ile" id="iH">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M19 8 A8 8 0 1 0 20 13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M19 3 V8 H14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">La boucle</div><div class="ile-sous" id="iHs">qui coûte cher</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kH" style="width: 940px; padding: 10px 20px">
+            <div class="boucle">
+              <svg class="fleches" viewBox="0 0 860 330">
+                <path id="fl1" d="M380 70 C 450 40, 470 40, 500 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+                <path id="fl2" d="M500 270 C 460 300, 420 300, 380 270" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+                <g id="rotor" style="transform-origin: 440px 165px"><circle cx="440" cy="165" r="48" fill="none" stroke="rgba(255,138,128,0.8)" stroke-width="6" stroke-dasharray="40 20"/></g>
+              </svg>
+              <div class="etape" id="eH1" style="left: 20px; top: 30px"><svg viewBox="0 0 24 24"><path d="M4 20 L8 19 L19 8 L16 5 L5 16 Z" fill="none" stroke="#8ec5ff" stroke-width="2" stroke-linejoin="round"/></svg>je change le site</div>
+              <div class="etape" id="eH2" style="left: 510px; top: 30px"><svg viewBox="0 0 24 24"><path d="M8 5 V19 L19 12 Z" fill="#7ee2a0"/></svg>je relance la pub</div>
+              <div class="etape" id="eH3" style="left: 265px; top: 225px; background: rgba(255,138,128,0.25)"><svg viewBox="0 0 24 24"><path d="M12 4 V17 M6 12 L12 18 L18 12" fill="none" stroke="#ff8a80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>je perds de l'argent</div>
+              <div class="piece">€</div><div class="piece">€</div><div class="piece">€</div><div class="piece">€</div><div class="piece">€</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- I — les détails, à fond, sûr de toi → lancer -->
+      <div class="clip" id="sI" data-start="30.85" data-duration="6.10" data-track-index="1">
+        <div class="ile" id="iI">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 15 L20 20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Avant de lancer</div><div class="ile-sous">fais attention à tout</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kI" style="width: 720px; padding: 22px 40px 28px">
+            <div class="coche" id="cI1"><div class="rond"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#12301e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>tous les détails</div>
+            <div class="coche" id="cI2"><div class="rond"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#12301e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>tu te donnes à fond</div>
+            <div class="coche" id="cI3"><div class="rond"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#12301e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>tu es sûr de toi</div>
+            <div class="lancer" id="lancerI"><svg viewBox="0 0 24 24"><path d="M12 3 C 16 6, 17 11, 15 16 H9 C 7 11, 8 6, 12 3 Z" fill="#fff"/><circle cx="12" cy="10" r="2" fill="#34c759"/><path d="M9 16 L7 20 M15 16 L17 20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Lancer la campagne<div class="onde" id="ondeI"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- J — rappel : 2× marge + 0 vente → tu coupes -->
+      <div class="clip" id="sJ" data-start="36.95" data-duration="4.00" data-track-index="1">
+        <div class="ile" id="iJ">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3" fill="none" stroke="#ff8a80" stroke-width="2"/><circle cx="6" cy="17" r="3" fill="none" stroke="#ff8a80" stroke-width="2"/><path d="M8.5 8.5 L20 18 M8.5 15.5 L20 6" stroke="#ff8a80" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Quand couper ?</div><div class="ile-sous">les deux en même temps</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kJ" style="width: 820px; padding: 24px 40px 30px">
+            <div class="coche" id="cJ1"><div class="rond"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#12301e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span><span class="rouge">2×</span> la marge du panier moyen</span></div>
+            <div class="coche" id="cJ2"><div class="rond"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#12301e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span><span class="rouge">0</span> vente</span></div>
+            <div class="lancer" id="couperJ" style="background: #ff3b30"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="6" cy="17" r="3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8.5 8.5 L20 18 M8.5 15.5 L20 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Tu coupes la campagne</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- K — économiser -->
+      <div class="clip" id="sK" data-start="40.95" data-duration="3.01" data-track-index="1">
+        <div class="ile" id="iK">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#7ee2a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Respecte cette règle</div><div class="ile-sous">c'est tout</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kK" style="width: 820px; padding: 34px 40px 26px">
+            <div class="eco">
+              <div class="tirelire">
+                <svg class="t" viewBox="0 0 110 100"><ellipse cx="55" cy="58" rx="42" ry="32" fill="#ffb3c1"/><circle cx="92" cy="52" r="12" fill="#ffb3c1"/><circle cx="96" cy="52" r="3" fill="#c96b7e"/><path d="M30 30 L38 18 L46 30" fill="#ffb3c1"/><circle cx="74" cy="46" r="3.5" fill="#3a2a2e"/><rect x="42" y="27" width="26" height="6" rx="3" fill="#c96b7e"/><rect x="28" y="82" width="12" height="16" rx="4" fill="#ffb3c1"/><rect x="66" y="82" width="12" height="16" rx="4" fill="#ffb3c1"/></svg>
+                <div class="piece-e">€</div><div class="piece-e">€</div><div class="piece-e">€</div>
+              </div>
+              <div class="eco-txt">tu vas déjà<br /><em>économiser</em><br />pas mal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="43.96" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.6) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.05 }, t + duree * 0.3);
+      }
+      function morpheSort(sel, t, duree = 0.3) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.05);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 180, opacity: 0, filter: "blur(14px)", scale: 0.92 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: -60, opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.3, ease: "power2.in" }, t);
+      }
+      function changeTexte(sel, texte, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.call(() => { document.querySelector(sel).textContent = texte; }, null, t + 0.12);
+        tl.to(sel, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, t + 0.13);
+      }
+      function compte(sel, de, a, t, duree, fmt = (v) => Math.round(v)) {
+        const o = { v: de };
+        tl.fromTo(o, { v: de }, { v: a, duration: duree, ease: "power3.out", onUpdate() {
+          document.querySelector(sel).textContent = fmt(o.v);
+        } }, t);
+      }
+      function coche(sel, t, couleur = "#7ee2a0") {
+        tl.to(sel, { opacity: 1, duration: 0.2 }, t);
+        tl.to(`${sel} .rond`, { backgroundColor: couleur, borderColor: couleur, duration: 0.2 }, t);
+        tl.fromTo(`${sel} .rond svg`, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 0.05);
+      }
+      const milliers = (v) => Math.round(v).toLocaleString("fr-FR").replace(/ | /g, " ");
+
+      /* Cadrage du rush : punch-in / punch-out à chaque coupe */
+      const coupes = [0, 5.8, 10.267, 11.567, 13.8, 17.467, 18.6, 23.867, 24.834, 28.7, 32.9, 36.933, 40.933, 43.96];
+      const cadres = [1.0, 1.12, 1.0, 1.1, 1.0, 1.12, 1.02, 1.12, 1.0, 1.1, 1.0, 1.12, 1.04];
+      for (let k = 0; k < cadres.length; k++) {
+        tl.set("#rush", { scale: cadres[k] }, coupes[k]);
+        tl.to("#rush", { scale: cadres[k] + 0.03, duration: coupes[k + 1] - coupes[k] - 0.02, ease: "none" }, coupes[k] + 0.001);
+      }
+
+      /* A — 1 500 à 2 000 € perdus */
+      morpheEntre("#iA", 0.05);
+      sortDuBas("#kA", 0.3);
+      tl.set("#aA", { opacity: 0 }, 0);
+      compte("#cA", 0, 1500, 1.4, 0.8, milliers);
+      tl.fromTo("#aA", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3 }, 2.25);
+      tl.fromTo("#kA .perte-chiffres", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5 }, 2.3);
+      [[-140, -160, -20], [120, -190, 25], [-60, -230, -35], [180, -120, 15]].forEach(([x, y, r], k) => {
+        tl.fromTo(`#porte .billet:nth-of-type(${k + 1})`, { opacity: 0, x: 0, y: 0, rotate: 0 },
+          { keyframes: [{ opacity: 1, duration: 0.1 }, { x, y, rotate: r, opacity: 0, duration: 0.8, ease: "power2.out" }] }, 1.5 + k * 0.25);
+      });
+      morpheSort("#iA", 3.8);
+      rentre("#kA", 3.78);
+
+      /* B — écoute bien */
+      morpheEntre("#iB", 4.12);
+      tl.to("#iB", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.5);
+      morpheSort("#iB", 5.55);
+
+      /* C — couper trop tard */
+      morpheEntre("#iC", 5.87);
+      sortDuBas("#kC", 5.95);
+      tl.fromTo("#rempliC", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "none" }, 6.15);
+      tl.fromTo("#ciseauxC", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, 6.85);
+      tl.fromTo("#tardC", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3 }, 6.95);
+      morpheSort("#iC", 7.55);
+      rentre("#kC", 7.53);
+
+      /* D — l'émotionnel */
+      morpheEntre("#iD", 7.88);
+      sortDuBas("#kD", 8.0);
+      changeTexte("#iDs", "tu mets de l'émotionnel dessus", 10.6);
+      tl.fromTo("#coeurD", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 10.75);
+      tl.to("#coeurD", { scale: 1.18, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, 11.2);
+      morpheSort("#iD", 11.3);
+      rentre("#kD", 11.28);
+
+      /* E — la règle */
+      morpheEntre("#iE", 11.6);
+      sortDuBas("#kE", 11.75);
+      tl.fromTo("#pE1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 14.7);
+      tl.fromTo("#pE2", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 15.2);
+      tl.fromTo("#pE3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 16.55);
+      tl.fromTo("#pubE", { scaleX: 0 }, { scaleX: 0.5, duration: 1.4, ease: "power1.in" }, 13.9);
+      tl.fromTo("#seuilE", { opacity: 0, scaleY: 0.4 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "back.out(2)" }, 15.5);
+      tl.to("#pubE", { scaleX: 0.8, backgroundColor: "#ff8a80", duration: 1.6, ease: "power1.inOut" }, 15.6);
+      changeTexte("#iEs", "quand tu atteins 2× la marge", 15.2);
+      tl.fromTo("#stopE", { opacity: 0, scale: 0.3, rotate: -20 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.4, ease: "back.out(2.5)" }, 17.5);
+      tl.fromTo("#kE", { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3 }, 17.55);
+      changeTexte("#iEs", "tu coupes ta campagne", 17.5);
+      morpheSort("#iE", 18.3);
+      rentre("#kE", 18.28);
+
+      /* F — site impeccable */
+      morpheEntre("#iF", 18.65);
+      sortDuBas("#siteF", 18.7);
+      tl.fromTo("#siteF .bloc", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.07, ease: "power2.out" }, 18.95);
+      tl.fromTo("#badgeF", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 20.3);
+      morpheSort("#iF", 20.6);
+      rentre("#siteF", 20.58);
+
+      /* G — mon site pas très joli */
+      morpheEntre("#iG", 20.95);
+      sortDuBas("#siteG", 21.05);
+      changeTexte("#iGs", "n'était pas très très joli", 22.85);
+      tl.to("#siteG .g1", { rotate: -6, x: -10, y: 10, duration: 0.4, ease: "back.out(2)" }, 23.2);
+      tl.to("#siteG .g2", { rotate: 4, x: 30, duration: 0.4, ease: "back.out(2)" }, 23.28);
+      tl.to("#siteG .g3", { x: -60, y: 20, duration: 0.4, ease: "back.out(2)" }, 23.34);
+      tl.to("#siteG .g4", { rotate: -8, x: 40, duration: 0.4, ease: "back.out(2)" }, 23.4);
+      tl.to("#siteG .g5", { rotate: 10, y: 14, x: -20, duration: 0.4, ease: "back.out(2)" }, 23.46);
+      tl.fromTo("#badgeG", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 23.6);
+      morpheSort("#iG", 24.6);
+      rentre("#siteG", 24.58);
+
+      /* H — la boucle */
+      morpheEntre("#iH", 24.95);
+      sortDuBas("#kH", 25.0);
+      tl.set(["#eH1", "#eH2", "#eH3"], { opacity: 0 }, 24.9);
+      tl.fromTo("#eH1", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 25.25);
+      tl.to("#fl1", { strokeDashoffset: 0, duration: 0.4 }, 25.75);
+      tl.fromTo("#eH2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 26.0);
+      tl.fromTo("#rotor", { rotate: 0 }, { rotate: 720, duration: 4.6, ease: "none" }, 26.1);
+      tl.to("#fl2", { strokeDashoffset: 0, duration: 0.4 }, 27.2);
+      tl.fromTo("#eH3", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 28.2);
+      changeTexte("#iHs", "tu perds beaucoup d'argent", 28.3);
+      [[-260, 120], [-120, 150], [40, 160], [190, 140], [300, 110]].forEach(([x, y], k) => {
+        tl.fromTo(document.querySelectorAll("#kH .piece")[k], { opacity: 0, x: 0, y: -40, scale: 0.5 },
+          { keyframes: [{ opacity: 1, scale: 1, duration: 0.15 }, { x, y, opacity: 0, duration: 0.9, ease: "power2.in" }] }, 28.5 + k * 0.18);
+      });
+      tl.to("#eH3", { x: 6, duration: 0.05, yoyo: true, repeat: 5 }, 29.0);
+      morpheSort("#iH", 30.55);
+      rentre("#kH", 30.53);
+
+      /* I — checklist et lancement */
+      morpheEntre("#iI", 30.9);
+      sortDuBas("#kI", 31.0);
+      coche("#cI1", 32.4);
+      coche("#cI2", 33.6);
+      coche("#cI3", 35.0);
+      tl.fromTo("#lancerI", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 35.4);
+      tl.to("#lancerI", { scale: 0.95, duration: 0.1 }, 35.85);
+      tl.to("#lancerI", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 35.95);
+      tl.fromTo("#ondeI", { opacity: 0.8, scale: 0 }, { opacity: 0, scale: 9, duration: 0.6, ease: "power2.out" }, 35.88);
+      morpheSort("#iI", 36.65);
+      rentre("#kI", 36.63);
+
+      /* J — rappel de la règle */
+      morpheEntre("#iJ", 37.0);
+      sortDuBas("#kJ", 37.1);
+      coche("#cJ1", 38.0, "#ff8a80");
+      coche("#cJ2", 39.65, "#ff8a80");
+      tl.fromTo("#couperJ", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 40.1);
+      morpheSort("#iJ", 40.65);
+      rentre("#kJ", 40.63);
+
+      /* K — économiser */
+      morpheEntre("#iK", 41.0);
+      sortDuBas("#kK", 41.1);
+      tl.set("#kK .eco-txt", { opacity: 0 }, 40.95);
+      tl.fromTo("#kK .eco-txt", { opacity: 0, x: 30, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4 }, 42.6);
+      [0, 1, 2].forEach((k) => {
+        tl.fromTo(`#kK .piece-e:nth-of-type(${k + 1})`, { opacity: 0, y: -80 },
+          { keyframes: [{ opacity: 1, y: 20, duration: 0.35, ease: "power2.in" }, { opacity: 0, y: 40, duration: 0.1 }] }, 42.3 + k * 0.3);
+      });
+      tl.to("#kK .tirelire", { scale: 1.06, duration: 0.12, yoyo: true, repeat: 5 }, 42.65);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
