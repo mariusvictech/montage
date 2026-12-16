@@ -5,33 +5,287 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      #rush { transform-origin: 50% 45%; }
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone { position: absolute; left: 60px; right: 60px; top: 295px; display: flex; justify-content: center; }
+      .zone .carte-apple { position: relative; }
+      .vert { color: #7ee2a0; } .rouge { color: #ff8a80; } .bleu { color: #8ec5ff; }
+
+      /* 2 — livraison avant Noël + commandes rares */
+      .route { position: relative; width: 820px; height: 120px; }
+      .route .sol { position: absolute; left: 0; right: 0; bottom: 18px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.5) 0 26px, transparent 26px 44px); }
+      .colis { position: absolute; left: 0; bottom: 26px; width: 110px; height: 90px; }
+      .drapeau { position: absolute; right: 0; bottom: 24px; display: flex; flex-direction: column; align-items: center; }
+      .drapeau span { padding: 8px 18px; border-radius: 999px; background: #fff; color: #12160f; font-weight: 800; font-size: 26px; }
+      .drapeau i { display: block; width: 4px; height: 40px; background: #fff; }
+      .doute { position: absolute; left: 440px; bottom: 60px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 110px; line-height: 1; color: #ff8a80; opacity: 0; }
+      .notifs { display: flex; flex-direction: column; gap: 12px; width: 700px; }
+      .notif-c { display: flex; align-items: center; gap: 18px; padding: 16px 22px; border-radius: 26px; background: rgba(255,255,255,0.16); font-size: 30px; font-weight: 700; }
+      .notif-c .ic { width: 52px; height: 52px; border-radius: 14px; background: #7ee2a0; display: flex; align-items: center; justify-content: center; flex: none; }
+      .notif-c .ic svg { width: 32px; height: 32px; }
+      .notif-c small { display: block; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.65); }
+
+      /* 3 — mes shops pour janvier */
+      .rangee-shops { display: flex; gap: 22px; }
+      .shop-c { width: 250px; padding: 18px 16px 16px; border-radius: 28px; background: rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; }
+      .shop-c svg.m { width: 120px; height: 104px; }
+      .statut { font-size: 24px; font-weight: 800; padding: 6px 16px; border-radius: 999px; background: rgba(255,255,255,0.16); white-space: nowrap; }
+      .barre-s { width: 100%; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.15); overflow: hidden; }
+      .barre-s span { display: block; height: 100%; width: 100%; background: #8ec5ff; transform-origin: 0 50%; }
+      .camp { position: absolute; right: -10px; top: -14px; width: 60px; height: 60px; border-radius: 50%; background: #34c759; display: flex; align-items: center; justify-content: center; opacity: 0; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+      .camp svg { width: 28px; height: 28px; }
+
+      /* 4 — Google Ads : moins de recherches */
+      .rech { display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 24px; border-radius: 36px; background: #fff; color: #202124; font-size: 32px; width: 760px; }
+      .rech svg { width: 32px; height: 32px; flex: none; }
+      .curseur { display: inline-block; width: 3px; height: 32px; background: #202124; vertical-align: middle; }
+      .volumes { display: flex; align-items: flex-end; gap: 14px; height: 150px; margin-top: 22px; position: relative; }
+      .volumes span { flex: 1; border-radius: 12px 12px 4px 4px; background: #8ec5ff; transform-origin: 50% 100%; }
+      .vol-lbl { position: absolute; right: 0; top: -6px; font-size: 24px; font-weight: 800; color: rgba(255,255,255,0.8); }
+      .moins { position: absolute; right: 20px; top: 30px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 64px; color: #ff8a80; opacity: 0; }
+
+      /* 6 — commentaire */
+      .com { display: flex; align-items: flex-start; gap: 18px; width: 760px; }
+      .com .av { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.25); flex: none; display: flex; align-items: center; justify-content: center; }
+      .com .av svg { width: 72px; height: 72px; }
+      .bulle { flex: 1; padding: 20px 26px; border-radius: 8px 30px 30px 30px; background: rgba(255,255,255,0.92); color: #12160f; font-size: 30px; font-weight: 700; }
+      .points { display: flex; gap: 10px; margin-top: 10px; }
+      .points i { width: 14px; height: 14px; border-radius: 50%; background: #9aa09a; display: block; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-38</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      video-38 « le creux de décembre se ressent déjà ». Style demandé :
+      mixte (entre épuré et full motion design) : des passages avec juste
+      les sous-titres, et cinq moments animés en DA Apple, sans son :
+      1. la pire période (courbe qui descend) ;
+      2. peur de ne pas recevoir avant Noël + commandes de plus en plus rares ;
+      3. le plan : rangee-shops pour janvier, 3 campagnes sur 3 shops ;
+      4. Google Ads : la pub suit les recherches de mots-clés, beaucoup moins
+         en ce moment ;
+      5. no-shippers ou règles respectées ? (île seule) + commentaire.
+      Mot inaudible retiré des sous-titres (« les gens, ils font que [?] »)
+      et « Organikia » gardé tel que transcrit : à vérifier.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.23" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="39.23"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="39.23" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="39.23" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- 1 — la pire période, je le ressens déjà -->
+      <div class="clip" id="s1" data-start="0" data-duration="3.00" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 6 L9 12 L13 8 L21 17" fill="none" stroke="#ff8a80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 17 H21 V11" fill="none" stroke="#ff8a80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">La <span class="rouge">pire</span> période</div><div class="ile-sous" id="i1s">de l'e-commerce</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k1" style="width: 760px; padding: 20px 26px">
+            <svg viewBox="0 0 700 180" width="700" height="180">
+              <path d="M10 60 H690 M10 120 H690" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+              <path id="l1" d="M10 50 C 120 40, 220 45, 320 60 S 500 120, 690 165" fill="none" stroke="#ff8a80" stroke-width="7" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760"/>
+              <circle id="p1" cx="690" cy="165" r="11" fill="#ff8a80" opacity="0"/>
+            </svg>
+          </div>
         </div>
       </div>
+
+      <!-- 2 — peur de ne pas recevoir avant Noël, commandes rares -->
+      <div class="clip" id="s2" data-start="5.55" data-duration="5.00" data-track-index="1">
+        <div class="ile" id="i2">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 8 L12 3 L21 8 V17 L12 22 L3 17 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M3 8 L12 13 L21 8 M12 13 V22" fill="none" stroke="#fff" stroke-width="2"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Les gens ont peur</div><div class="ile-sous" id="i2s">de ne pas recevoir avant Noël</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k2a" style="width: 880px; padding: 24px 30px">
+            <div class="route">
+              <div class="sol"></div>
+              <svg class="colis" id="colis" viewBox="0 0 110 90"><rect x="10" y="20" width="90" height="66" rx="8" fill="#c9a27e"/><path d="M10 40 H100 M55 20 V86" stroke="#a8825e" stroke-width="5"/><rect x="40" y="10" width="30" height="16" rx="4" fill="#e9d3b4"/></svg>
+              <div class="drapeau"><span>Noël · 25 déc</span><i></i></div>
+              <div class="doute" id="doute">?</div>
+            </div>
+          </div>
+          <div class="carte-apple" id="k2b" style="position: absolute; top: 0; width: 760px; padding: 22px 30px; opacity: 0">
+            <div class="notifs">
+              <div class="notif-c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 8 H19 L18 20 H6 Z" fill="none" stroke="#12301e" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 8 V6 A3 3 0 0 1 15 6 V8" fill="none" stroke="#12301e" stroke-width="2.2"/></svg></div><div>Nouvelle commande</div></div>
+              <div class="notif-c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 8 H19 L18 20 H6 Z" fill="none" stroke="#12301e" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 8 V6 A3 3 0 0 1 15 6 V8" fill="none" stroke="#12301e" stroke-width="2.2"/></svg></div><div>Nouvelle commande</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 — mes shops pour janvier -->
+      <div class="clip" id="s3" data-start="12.35" data-duration="9.40" data-track-index="1">
+        <div class="ile" id="i3">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 10 H21 M8 3 V7 M16 3 V7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mon plan</div><div class="ile-sous" id="i3s">mes shops pour janvier</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k3" style="width: 860px; padding: 26px 30px">
+            <div class="rangee-shops">
+              <div class="shop-c" id="sh1">
+                <svg class="m" viewBox="0 0 100 90"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#7ee2a0"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#b5f0c9"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#8ec5ff"/></svg>
+                <div class="statut" id="st1">shop 1</div>
+                <div class="camp"><svg viewBox="0 0 24 24"><path d="M8 5 V19 L19 12 Z" fill="#fff"/></svg></div>
+              </div>
+              <div class="shop-c" id="sh2">
+                <svg class="m" viewBox="0 0 100 90"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#8ec5ff"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#c4e0ff"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#7ee2a0"/></svg>
+                <div class="statut" id="st2">shop 2</div>
+                <div class="barre-s"><span id="bs2"></span></div>
+                <div class="camp"><svg viewBox="0 0 24 24"><path d="M8 5 V19 L19 12 Z" fill="#fff"/></svg></div>
+              </div>
+              <div class="shop-c" id="sh3">
+                <svg class="m" viewBox="0 0 100 90"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#ffb3ab"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#ffd6d1"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#8ec5ff"/></svg>
+                <div class="statut">shop 3</div>
+                <div class="camp"><svg viewBox="0 0 24 24"><path d="M8 5 V19 L19 12 Z" fill="#fff"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 — Google Ads : moins de recherches -->
+      <div class="clip" id="s4" data-start="21.90" data-duration="8.40" data-track-index="1">
+        <div class="ile" id="i4">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 15 L20 20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Sur <span class="bleu">Google Ads</span></div><div class="ile-sous" id="i4s">le creux est marqué</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k4" style="width: 860px; padding: 24px 40px 26px">
+            <div class="rech"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#5f6368" stroke-width="2"/><path d="M15 15 L20 20" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"/></svg><span id="q4"></span><span class="curseur"></span></div>
+            <div class="volumes" id="vol">
+              <span style="height: 120px"></span><span style="height: 136px"></span><span style="height: 128px"></span><span style="height: 140px"></span><span style="height: 132px"></span><span style="height: 138px"></span><span style="height: 130px"></span><span style="height: 126px"></span>
+              <div class="moins" id="moins">beaucoup moins</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 — no-shippers ou règles respectées ? -->
+      <div class="clip" id="s5" data-start="30.65" data-duration="5.45" data-track-index="1">
+        <div class="ile" id="i5">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 9.5 A2.5 2.5 0 1 1 12 12 V14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Je me renseigne</div><div class="ile-sous" id="i5s">ceux qui chiffrent de fou…</div></div>
+        </div>
+      </div>
+
+      <!-- 6 — dites-le moi en commentaire -->
+      <div class="clip" id="s6" data-start="36.10" data-duration="3.13" data-track-index="1">
+        <div class="zone" style="top: 200px">
+          <div class="carte-apple" id="k6" style="width: 860px; padding: 26px 34px">
+            <div class="com">
+              <div class="av"><svg viewBox="0 0 60 60"><circle cx="30" cy="24" r="10" fill="rgba(255,255,255,0.85)"/><path d="M10 56 C 12 40, 48 40, 50 56 Z" fill="rgba(255,255,255,0.85)"/></svg></div>
+              <div class="bulle" id="bulle"><span id="txt6">Dis-le-moi en commentaire</span><div class="points" id="pts"><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="39.23" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.6) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.05 }, t + duree * 0.3);
+      }
+      function morpheSort(sel, t, duree = 0.3) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.05);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 160, opacity: 0, filter: "blur(14px)", scale: 0.93 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: -50, opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.3, ease: "power2.in" }, t);
+      }
+      function changeTexte(sel, texte, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.call(() => { document.querySelector(sel).textContent = texte; }, null, t + 0.12);
+        tl.to(sel, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, t + 0.13);
+      }
+      function tape(sel, texte, t, duree) {
+        const o = { n: 0 };
+        tl.fromTo(o, { n: 0 }, { n: texte.length, duration: duree, ease: "none", onUpdate() {
+          document.querySelector(sel).textContent = texte.slice(0, Math.round(o.n));
+        } }, t);
+      }
+
+      /* Cadrage : punch-in léger à chaque coupe (plus doux que les deux dernières) */
+      const coupes = [0, 2.033, 5.533, 16.233, 17.6, 20.733, 21.866, 24.132, 26.499, 29.165, 30.998, 33.931, 36.131, 39.23];
+      const cadres = [1.0, 1.08, 1.0, 1.08, 1.0, 1.08, 1.0, 1.08, 1.0, 1.08, 1.0, 1.08, 1.0];
+      for (let k = 0; k < cadres.length; k++) tl.set("#rush", { scale: cadres[k] }, coupes[k]);
+
+      /* 1 — la pire période */
+      morpheEntre("#i1", 0.05);
+      sortDuBas("#k1", 0.35);
+      tl.to("#l1", { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut" }, 0.6);
+      tl.fromTo("#p1", { opacity: 0, scale: 0, transformOrigin: "690px 165px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.85);
+      changeTexte("#i1s", "je le ressens déjà", 2.2);
+      morpheSort("#i1", 2.75);
+      rentre("#k1", 2.72);
+
+      /* 2 — livraison avant Noël, puis commandes rares */
+      morpheEntre("#i2", 5.6);
+      sortDuBas("#k2a", 5.75);
+      tl.fromTo("#colis", { x: 0 }, { x: 420, duration: 1.6, ease: "power1.inOut" }, 6.6);
+      tl.to("#colis", { rotate: -4, duration: 0.15, yoyo: true, repeat: 5 }, 6.7);
+      tl.fromTo("#doute", { opacity: 0, scale: 0.4, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2.5)" }, 8.5);
+      rentre("#k2a", 8.95);
+      changeTexte("#i2s", "les commandes se font rares", 9.0);
+      tl.fromTo("#k2b", { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 9.1);
+      tl.fromTo("#k2b .notif-c", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12 }, 9.2);
+      tl.to("#k2b .notif-c:nth-child(2)", { opacity: 0.25, filter: "blur(3px)", duration: 0.4 }, 9.8);
+      tl.to("#k2b .notif-c:nth-child(1)", { opacity: 0.45, duration: 0.4 }, 10.0);
+      morpheSort("#i2", 10.25);
+      rentre("#k2b", 10.22);
+
+      /* 3 — le plan : shops pour janvier, 3 campagnes */
+      morpheEntre("#i3", 12.4);
+      sortDuBas("#k3", 13.4);
+      tl.fromTo("#k3 .shop-c", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.1, ease: "back.out(1.8)" }, 13.6);
+      changeTexte("#st1", "fini ✓", 15.7);
+      tl.to("#st1", { backgroundColor: "#34c759", duration: 0.2 }, 15.7);
+      tl.to("#sh1", { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1 }, 15.72);
+      changeTexte("#st2", "en cours", 16.6);
+      tl.fromTo("#bs2", { scaleX: 0 }, { scaleX: 0.6, duration: 1.0, ease: "power2.out" }, 16.7);
+      changeTexte("#i3s", "en janvier : 3 campagnes", 18.9);
+      tl.fromTo("#k3 .camp", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.15, ease: "back.out(2.5)" }, 19.15);
+      changeTexte("#i3s", "sur 3 shops différents", 20.0);
+      morpheSort("#i3", 21.45);
+      rentre("#k3", 21.42);
+
+      /* 4 — Google Ads, moins de recherches */
+      morpheEntre("#i4", 21.95);
+      sortDuBas("#k4", 23.7);
+      tl.fromTo("#vol span", { scaleY: 0 }, { scaleY: 1, duration: 0.4, stagger: 0.04, ease: "power2.out" }, 24.0);
+      changeTexte("#i4s", "la pub suit les recherches", 24.9);
+      tape("#q4", "mots-clés de ton produit", 25.9, 1.0);
+      tl.to("#vol span:nth-child(n+4)", { scaleY: 0.25, backgroundColor: "#ff8a80", duration: 0.8, stagger: 0.06, ease: "power3.in" }, 27.6);
+      tl.fromTo("#moins", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35 }, 28.0);
+      changeTexte("#i4s", "ça se ressent de fou", 29.4);
+      morpheSort("#i4", 30.05);
+      rentre("#k4", 30.02);
+
+      /* 5 — je me renseigne (île seule) */
+      morpheEntre("#i5", 30.7);
+      changeTexte("#i5s", "no-shippers ?", 33.9);
+      changeTexte("#i5s", "ou ils respectent les règles ?", 34.5);
+      morpheSort("#i5", 35.8);
+
+      /* 6 — commentaire */
+      sortDuBas("#k6", 36.9);
+      tl.fromTo("#pts i", { y: 0 }, { y: -8, duration: 0.25, stagger: 0.1, yoyo: true, repeat: 5, ease: "sine.inOut" }, 37.3);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
