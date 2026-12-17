@@ -5,33 +5,451 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      #rush { transform-origin: 50% 45%; }
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone { position: absolute; left: 50px; right: 50px; top: 295px; display: flex; justify-content: center; }
+      .zone .carte-apple { position: relative; }
+      .vert { color: #7ee2a0; } .rouge { color: #ff8a80; } .bleu { color: #8ec5ff; }
+
+      /* captures intégrées */
+      .cap { position: relative; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
+      .cap img { display: block; width: 100%; }
+      .surligne { position: absolute; border-radius: 8px; background: rgba(255, 214, 10, 0.45); transform-origin: 0 50%; mix-blend-mode: multiply; }
+      .cadre-r { position: absolute; border: 5px solid #ff3b30; border-radius: 12px; opacity: 0; }
+      .legende { margin-top: 16px; font-size: 30px; font-weight: 700; color: #fff; text-align: center; }
+
+      /* tampon SCAM */
+      .tampon { font-weight: 900; font-size: 150px; letter-spacing: 0.02em; color: #ff3b30; border: 12px solid #ff3b30; border-radius: 30px; padding: 0 40px; line-height: 1.15; transform: rotate(-8deg); background: rgba(255,255,255,0.08); }
+
+      /* shop coupé + mails */
+      .ligne-ic { display: flex; align-items: center; justify-content: center; gap: 46px; }
+      .bloc-ic { display: flex; flex-direction: column; align-items: center; gap: 14px; position: relative; }
+      .bloc-ic svg.m { width: 150px; height: 135px; }
+      .inter { width: 120px; height: 66px; border-radius: 33px; background: #34c759; position: relative; }
+      .inter i { position: absolute; top: 6px; left: 60px; width: 54px; height: 54px; border-radius: 50%; background: #fff; display: block; }
+      .puce { font-size: 26px; font-weight: 800; padding: 6px 18px; border-radius: 999px; background: rgba(255,255,255,0.16); white-space: nowrap; }
+      .badge-n { position: absolute; right: -14px; top: -10px; min-width: 56px; height: 56px; border-radius: 28px; background: #ff3b30; color: #fff; font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; padding: 0 10px; opacity: 0; }
+
+      /* statut commande */
+      .statut-l { display: flex; align-items: center; gap: 20px; font-size: 38px; font-weight: 700; margin: 10px 0; }
+      .statut-l .rond { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+      .statut-l .rond svg { width: 34px; height: 34px; }
+      .statut-l small { font-size: 26px; font-weight: 600; color: rgba(255,255,255,0.65); display: block; }
+      .barre-x { position: absolute; left: 90px; right: 30px; top: 50%; height: 5px; background: #ff8a80; transform-origin: 0 50%; border-radius: 3px; }
+
+      /* carte du trajet */
+      .trajet { position: relative; width: 900px; height: 300px; }
+      .trajet svg.fond { position: absolute; inset: 0; }
+      .lieu { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 24px; font-weight: 800; white-space: nowrap; }
+      .lieu svg { width: 86px; height: 80px; }
+      .camion { position: absolute; left: 0; top: 0; width: 84px; height: 56px; }
+      .chip-kg { position: absolute; left: 30px; top: 210px; padding: 8px 18px; border-radius: 999px; background: #fff; color: #12160f; font-weight: 800; font-size: 26px; opacity: 0; white-space: nowrap; }
+      .perso { position: absolute; width: 56px; height: 56px; opacity: 0; }
+
+      /* calcul des pertes */
+      .calc-l { display: flex; justify-content: space-between; align-items: baseline; font-size: 34px; font-weight: 700; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.15); gap: 20px; }
+      .calc-l small { display: block; font-size: 24px; font-weight: 600; color: rgba(255,255,255,0.6); }
+      .calc-l b { font-weight: 900; color: #ff8a80; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .calc-t { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; }
+      .calc-t span { font-size: 36px; font-weight: 800; }
+      .calc-t b { font-size: 86px; font-weight: 900; color: #ff3b30; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+      /* alerte SignalConso */
+      .alerte { display: flex; align-items: center; gap: 24px; }
+      .alerte .ic { width: 110px; height: 110px; border-radius: 30px; background: #ff3b30; display: flex; align-items: center; justify-content: center; flex: none; }
+      .alerte .ic svg { width: 64px; height: 64px; }
+      .alerte div.t { font-size: 46px; font-weight: 900; }
+      .alerte div.t small { display: block; font-size: 28px; font-weight: 600; color: rgba(255,255,255,0.7); }
+
+      /* nuit */
+      .nuit { display: flex; align-items: center; justify-content: center; gap: 30px; position: relative; height: 180px; }
+      .nuit svg { width: 150px; height: 150px; }
+      .zzz { position: absolute; font-weight: 900; color: #c4e0ff; font-size: 40px; opacity: 0; }
+      .interro-n { font-family: "Instrument Serif", serif; font-style: italic; font-size: 160px; line-height: 1; color: #fff; opacity: 0; }
+
+      /* conseil final */
+      .conseil { display: flex; align-items: center; gap: 26px; }
+      .conseil .boite { position: relative; width: 130px; height: 130px; border-radius: 34px; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; flex: none; }
+      .conseil .boite svg { width: 80px; height: 80px; }
+      .conseil .txt { font-size: 40px; font-weight: 800; line-height: 1.2; }
+      .conseil .txt em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 50px; color: #7ee2a0; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-39</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      video-39 « je me suis fait scam par mon fournisseur ». Demande : vidéo
+      compliquée, beaucoup de motion design pour expliquer le cas, captures
+      utilisées seulement si elles servent. DA Apple, sans son.
+      Captures recadrées (assets/cap/) : prénoms, adresses, n° de commande et
+      de suivi déjà pixellisés ou coupés ; nom du vendeur AliExpress et ville
+      d'expédition non montrés ; produit non montré (seulement « table
+      basse » dans la phrase de la cliente).
+      Chiffres : 206,32 € (commande fournisseur, capture AliExpress),
+      349,90 € (remboursement Shopify) ; total 556,22 €, il dit « à peu près
+      moins 500 € » → à vérifier. Poids : il dit 25 kg attendus et « marqué
+      2 kilos » ; la capture FedEx indique 3 kg → c'est la capture qui est
+      montrée, à vérifier.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.96" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="50.96"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="50.96" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="50.96" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- 1 — attention à ton fournisseur -->
+      <div class="clip" id="s1" data-start="0" data-duration="2.60" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z" fill="none" stroke="#ffd36e" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9 V14" stroke="#ffd36e" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="#ffd36e"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Attention à ton fournisseur</div><div class="ile-sous">si tu fais de l'e-com</div></div>
         </div>
       </div>
+
+      <!-- 2 — je viens de me faire scam -->
+      <div class="clip" id="s2" data-start="2.60" data-duration="1.75" data-track-index="1">
+        <div class="zone" style="top: 330px">
+          <div class="tampon" id="tampon">SCAM</div>
+        </div>
+      </div>
+
+      <!-- 3 — la cliente m'envoie la DGCCRF -->
+      <div class="clip" id="s3" data-start="4.33" data-duration="2.20" data-track-index="1">
+        <div class="ile" id="i3">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 7 L12 13 L21 7" fill="none" stroke="#fff" stroke-width="2"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">La cliente m'écrit</div><div class="ile-sous">police + DGCCRF</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k3" style="width: 860px; padding: 22px">
+            <div class="cap"><img src="assets/cap/police.png" alt="" /><div class="surligne" id="hl3" style="left: 26%; width: 70%; top: 54%; height: 30%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 — premier shop coupé, boîte mail pas regardée -->
+      <div class="clip" id="s4" data-start="6.55" data-duration="4.35" data-track-index="1">
+        <div class="ile" id="i4">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 9 L5 4 H19 L21 9 Z" fill="#7ee2a0"/><rect x="4" y="10" width="16" height="10" rx="2" fill="#fff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mon premier shop</div><div class="ile-sous" id="i4s">coupé il y a deux mois</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k4" style="width: 820px; padding: 30px 40px">
+            <div class="ligne-ic">
+              <div class="bloc-ic">
+                <svg class="m" viewBox="0 0 100 90" id="shop4"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#7ee2a0"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#b5f0c9"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#8ec5ff"/></svg>
+                <div class="inter" id="inter4"><i></i></div>
+              </div>
+              <div class="bloc-ic" id="mail4">
+                <svg class="m" viewBox="0 0 100 90"><rect x="10" y="16" width="80" height="60" rx="10" fill="rgba(255,255,255,0.92)"/><path d="M10 22 L50 52 L90 22" fill="none" stroke="#8ec5ff" stroke-width="6" stroke-linejoin="round"/></svg>
+                <div class="puce">boîte mail</div>
+                <div class="badge-n" id="badge4">!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 — je pensais qu'elle était livrée… elle dit que c'est une arnaque -->
+      <div class="clip" id="s5" data-start="10.95" data-duration="7.05" data-track-index="1">
+        <div class="ile" id="i5">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 8 L12 3 L21 8 V17 L12 22 L3 17 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M3 8 L12 13 L21 8 M12 13 V22" fill="none" stroke="#fff" stroke-width="2"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Une cliente</div><div class="ile-sous" id="i5s">sa dernière commande</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k5a" style="width: 800px; padding: 24px 40px">
+            <div class="statut-l" id="st5a" style="position: relative"><div class="rond" style="background: #34c759"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><small>ce que je pensais</small>Livrée</div><div class="barre-x" id="bx5"></div></div>
+            <div class="statut-l" id="st5b"><div class="rond" style="background: #ff3b30"><svg viewBox="0 0 24 24"><path d="M7 7 L17 17 M17 7 L7 17" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><div><small>en vrai</small><span class="rouge">Pas livrée</span></div></div>
+          </div>
+          <div class="carte-apple" id="k5b" style="position: absolute; top: 0; width: 860px; padding: 22px; opacity: 0">
+            <div class="cap"><img src="assets/cap/scam.png" alt="" /><div class="cadre-r" id="cr5" style="left: 73%; width: 24%; top: 6%; height: 42%"></div></div>
+            <div class="legende">« ce site est une <span class="rouge">arnaque</span> »</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 — mon fournisseur, la première fois -->
+      <div class="clip" id="s6" data-start="18.00" data-duration="3.50" data-track-index="1">
+        <div class="ile" id="i6">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 8 L12 3 L21 8 V17 L12 22 L3 17 Z" fill="#ffb36b"/><path d="M3 8 L12 13 L21 8 M12 13 V22" fill="none" stroke="#7a4a1a" stroke-width="1.6"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Pourquoi pas livrée ?</div><div class="ile-sous" id="i6s">mon fournisseur</div></div>
+        </div>
+      </div>
+
+      <!-- 7a — livré ailleurs -->
+      <div class="clip" id="s7" data-start="21.50" data-duration="4.15" data-track-index="1">
+        <div class="ile" id="i7">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 21 C 7 15, 5 12, 5 9 A7 7 0 0 1 19 9 C 19 12, 17 15, 12 21 Z" fill="none" stroke="#ff8a80" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="#ff8a80"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Livré <span class="rouge">ailleurs</span></div><div class="ile-sous">à un autre endroit</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k7" style="width: 960px; padding: 16px 20px">
+            <div class="trajet">
+              <svg class="fond" viewBox="0 0 900 300">
+                <path d="M150 150 C 300 150, 420 70, 700 70" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-dasharray="14 12"/>
+                <path id="route7" d="M150 150 C 300 150, 420 230, 700 230" fill="none" stroke="#ff8a80" stroke-width="7" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
+              </svg>
+              <div class="lieu" style="left: 20px; top: 92px"><svg viewBox="0 0 100 90"><path d="M10 30 L50 8 L90 30 V82 H10 Z" fill="#ffb36b"/><rect x="38" y="52" width="24" height="30" fill="#7a4a1a"/></svg>fournisseur</div>
+              <div class="lieu" style="left: 720px; top: 10px" id="cliente7"><svg viewBox="0 0 100 90"><path d="M10 40 L50 8 L90 40 V84 H10 Z" fill="#7ee2a0"/><rect x="40" y="56" width="20" height="28" fill="#12301e"/></svg>la cliente</div>
+              <div class="lieu" style="left: 720px; top: 170px"><svg viewBox="0 0 100 90"><path d="M10 40 L50 8 L90 40 V84 H10 Z" fill="rgba(255,255,255,0.6)"/><rect x="40" y="56" width="20" height="28" fill="#555"/></svg><span class="rouge">autre adresse</span></div>
+              <svg class="camion" id="camion" viewBox="0 0 84 56"><rect x="2" y="8" width="50" height="34" rx="5" fill="#fff"/><path d="M52 18 H70 L80 30 V42 H52 Z" fill="#fff"/><rect x="58" y="22" width="12" height="9" rx="2" fill="#8ec5ff"/><circle cx="18" cy="46" r="8" fill="#333"/><circle cx="66" cy="46" r="8" fill="#333"/></svg>
+              <div class="chip-kg" id="kg7">devait faire 25 kg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7b — le poids indiqué et la signature d'un inconnu -->
+      <div class="clip" id="s7b" data-start="25.65" data-duration="3.25" data-track-index="1">
+        <div class="ile" id="i7b">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M6 8 H18 L20 20 H4 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="6" r="2.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Le suivi FedEx</div><div class="ile-sous" id="i7bs">le poids indiqué</div></div>
+        </div>
+        <div class="zone">
+          <div style="width: 760px; position: relative">
+            <div class="carte-apple" id="cp7a" style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 16px 30px; font-size: 32px; font-weight: 800"><span>Poids indiqué par FedEx</span><div class="cap" style="padding: 10px 22px; color: #333; font-size: 34px; font-weight: 600">6.61 lbs / <b style="color: #12160f">3 kgs</b><div class="cadre-r" id="cr7a" style="left: 2%; width: 96%; top: 4%; height: 92%"></div></div></div>
+            <div class="cap" id="cp7b" style="margin-top: 18px; opacity: 0"><img src="assets/cap/livre.png" alt="" /><div class="cadre-r" id="cr7b" style="left: 1%; width: 90%; top: 70%; height: 27%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 — je l'ai remboursée -->
+      <div class="clip" id="s8" data-start="28.95" data-duration="1.65" data-track-index="1">
+        <div class="ile" id="i8">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 12 A8 8 0 1 0 7 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M3 3 V8 H8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">J'ai remboursé</div><div class="ile-sous">la cliente, bien sûr</div></div>
+        </div>
+        <div class="zone">
+          <div class="cap" id="cp8" style="width: 880px"><img src="assets/cap/rembourse.png" alt="" /></div>
+        </div>
+      </div>
+
+      <!-- 9 — ce que je perds -->
+      <div class="clip" id="s9" data-start="30.65" data-duration="6.05" data-track-index="1">
+        <div class="ile" id="i9">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 6 L9 12 L13 8 L21 17" fill="none" stroke="#ff8a80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 17 H21 V11" fill="none" stroke="#ff8a80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Ce que je perds</div><div class="ile-sous">sur cette commande</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k9" style="width: 900px; padding: 22px 40px 24px">
+            <div class="calc-l" id="cl1"><div>Le fournisseur<small>AliExpress : aucun remboursement</small></div><b>−206,32 €</b></div>
+            <div class="calc-l" id="cl2"><div>La cliente<small>remboursée</small></div><b>−349,90 €</b></div>
+            <div class="calc-t" id="ct9"><span>Au total</span><b id="c9">−0,00 €</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 — sur un shop déjà coupé + SignalConso -->
+      <div class="clip" id="s10" data-start="36.70" data-duration="5.00" data-track-index="1">
+        <div class="ile" id="i10">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7 V12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Super…</div><div class="ile-sous" id="i10s">sur un shop déjà coupé</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k10" style="width: 760px; padding: 28px 40px">
+            <div class="alerte">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9 V14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="#fff"/></svg></div>
+              <div class="t">+ un SignalConso<small>en plus de tout ça</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 — les no-shippers, comment ils dorment ? -->
+      <div class="clip" id="s11" data-start="41.75" data-duration="5.25" data-track-index="1">
+        <div class="ile" id="i11">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M20 14 A8 8 0 1 1 10 4 A6 6 0 0 0 20 14 Z" fill="#c4e0ff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Ceux qui font du no-ship</div><div class="ile-sous">comment ils dorment la nuit ?</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k11" style="width: 600px; padding: 20px 40px">
+            <div class="nuit">
+              <svg viewBox="0 0 24 24"><path d="M20 14 A8 8 0 1 1 10 4 A6 6 0 0 0 20 14 Z" fill="#c4e0ff"/></svg>
+              <div class="zzz" style="left: 330px; top: 20px">z</div><div class="zzz" style="left: 360px; top: -10px; font-size: 52px">z</div>
+              <div class="interro-n" id="int11">?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 — le conseil -->
+      <div class="clip" id="s12" data-start="47.05" data-duration="3.91" data-track-index="1">
+        <div class="ile" id="i12">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#7ee2a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Quand tu coupes un shop</div><div class="ile-sous">fais attention</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k12" style="width: 800px; padding: 28px 40px">
+            <div class="conseil">
+              <div class="boite"><svg viewBox="0 0 100 90"><rect x="10" y="16" width="80" height="60" rx="10" fill="none" stroke="#12160f" stroke-width="6"/><path d="M10 22 L50 52 L90 22" fill="none" stroke="#12160f" stroke-width="6" stroke-linejoin="round"/></svg><div class="badge-n" id="badge12">1</div></div>
+              <div class="txt">regarde ta boîte mail<br /><em>de temps en temps</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="50.96" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.6) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.05 }, t + duree * 0.3);
+      }
+      function morpheSort(sel, t, duree = 0.3) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.05);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 160, opacity: 0, filter: "blur(14px)", scale: 0.93 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: -50, opacity: 0, filter: "blur(12px)", scale: 0.96, duration: 0.3, ease: "power2.in" }, t);
+      }
+      function changeTexte(sel, texte, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.call(() => { document.querySelector(sel).textContent = texte; }, null, t + 0.12);
+        tl.to(sel, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, t + 0.13);
+      }
+      function compte(sel, de, a, t, duree, fmt) {
+        const o = { v: de };
+        tl.fromTo(o, { v: de }, { v: a, duration: duree, ease: "power3.out", onUpdate() {
+          document.querySelector(sel).textContent = fmt(o.v);
+        } }, t);
+      }
+      const euros = (v) => "−" + v.toFixed(2).replace(".", ",") + " €";
+
+      /* Cadrage : punch-in / punch-out à chaque coupe */
+      const coupes = [0, 2.667, 4.333, 6.466, 9.033, 10.967, 13.733, 15.733, 18.067, 19.567, 21.534, 22.168, 24.201, 27.601, 28.968, 30.668, 31.535, 32.835, 34.368, 39.734, 45.034, 47.1, 49.067, 50.96];
+      for (let k = 0; k < coupes.length - 1; k++) {
+        const s = k % 2 ? 1.1 : 1.0;
+        tl.set("#rush", { scale: s }, coupes[k]);
+        tl.to("#rush", { scale: s + 0.025, duration: coupes[k + 1] - coupes[k] - 0.02, ease: "none" }, coupes[k] + 0.001);
+      }
+
+      /* 1 */
+      morpheEntre("#i1", 0.05);
+      tl.to("#i1", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.1);
+      morpheSort("#i1", 2.3);
+
+      /* 2 — tampon SCAM */
+      tl.fromTo("#tampon", { opacity: 0, scale: 2.4, rotate: -20, filter: "blur(10px)" }, { opacity: 1, scale: 1, rotate: -8, filter: "blur(0px)", duration: 0.35, ease: "power4.in" }, 3.35);
+      tl.fromTo("#s2 .zone", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5 }, 3.7);
+      tl.to("#tampon", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.25 }, 4.05);
+
+      /* 3 — DGCCRF */
+      morpheEntre("#i3", 4.35);
+      sortDuBas("#k3", 4.5);
+      tl.fromTo("#hl3", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 5.5);
+      morpheSort("#i3", 6.25);
+      rentre("#k3", 6.22);
+
+      /* 4 — shop coupé, boîte mail */
+      morpheEntre("#i4", 6.6);
+      sortDuBas("#k4", 6.7);
+      tl.set("#badge4", { opacity: 0 }, 6.55);
+      tl.to("#inter4 i", { x: -54, duration: 0.3, ease: "power2.inOut" }, 7.95);
+      tl.to("#inter4", { backgroundColor: "rgba(255,255,255,0.25)", duration: 0.3 }, 7.95);
+      tl.to("#shop4", { opacity: 0.35, filter: "grayscale(1)", duration: 0.4 }, 8.05);
+      changeTexte("#i4s", "je n'allais plus sur la boîte mail", 9.2);
+      tl.fromTo("#badge4", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, 9.8);
+      tl.to("#mail4", { rotate: 6, duration: 0.08, yoyo: true, repeat: 5 }, 10.1);
+      morpheSort("#i4", 10.6);
+      rentre("#k4", 10.58);
+
+      /* 5 — livrée ? non. Arnaque */
+      morpheEntre("#i5", 11.0);
+      sortDuBas("#k5a", 11.9);
+      tl.set(["#st5a", "#st5b"], { opacity: 0 }, 10.95);
+      tl.fromTo("#st5a", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, 12.5);
+      tl.fromTo("#bx5", { scaleX: 0 }, { scaleX: 1, duration: 0.35 }, 14.6);
+      tl.to("#st5a", { opacity: 0.4, duration: 0.3 }, 14.7);
+      tl.fromTo("#st5b", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, 14.85);
+      changeTexte("#i5s", "elle prévient la DGCCRF", 16.1);
+      rentre("#k5a", 16.15);
+      tl.fromTo("#k5b", { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 16.45);
+      tl.fromTo("#cr5", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 17.25);
+      morpheSort("#i5", 17.7);
+      rentre("#k5b", 17.68);
+
+      /* 6 — le fournisseur */
+      morpheEntre("#i6", 18.05);
+      changeTexte("#i6s", "la première fois que je passais avec lui", 19.6);
+      morpheSort("#i6", 21.2);
+
+      /* 7a — livré ailleurs */
+      morpheEntre("#i7", 21.55);
+      sortDuBas("#k7", 21.6);
+      const rt = { p: 0 };
+      tl.set("#camion", { x: 110, y: 120 }, 21.5);
+      tl.to("#route7", { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" }, 22.3);
+      tl.fromTo(rt, { p: 0 }, { p: 1, duration: 1.4, ease: "power1.inOut", onUpdate() {
+        const path = document.querySelector("#route7");
+        const pt = path.getPointAtLength(rt.p * path.getTotalLength());
+        gsap.set("#camion", { x: pt.x - 42, y: pt.y - 40 });
+      } }, 22.3);
+      tl.to("#cliente7", { opacity: 0.4, duration: 0.4 }, 23.4);
+      tl.fromTo("#kg7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 24.9);
+      morpheSort("#i7", 25.35);
+      rentre("#k7", 25.33);
+
+      /* 7b — 3 kg et signé par un inconnu */
+      morpheEntre("#i7b", 25.7);
+      sortDuBas("#cp7a", 25.75);
+      tl.fromTo("#cr7a", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 26.15);
+      changeTexte("#i7bs", "signé par une autre personne", 27.2);
+      tl.fromTo("#cp7b", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 27.25);
+      tl.fromTo("#cr7b", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 27.75);
+      morpheSort("#i7b", 28.65);
+      rentre(["#cp7a", "#cp7b"], 28.62);
+
+      /* 8 — remboursement */
+      morpheEntre("#i8", 29.0);
+      sortDuBas("#cp8", 29.3);
+      morpheSort("#i8", 30.35);
+      rentre("#cp8", 30.33);
+
+      /* 9 — le calcul */
+      morpheEntre("#i9", 30.7);
+      sortDuBas("#k9", 30.8);
+      tl.set(["#cl1", "#cl2", "#ct9"], { opacity: 0 }, 30.65);
+      tl.fromTo("#cl1", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 31.4);
+      tl.fromTo("#cl2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 33.3);
+      tl.fromTo("#ct9", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 34.4);
+      compte("#c9", 0, 556.22, 34.5, 1.1, euros);
+      tl.fromTo("#ct9 b", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, transformOrigin: "100% 50%" }, 35.6);
+      morpheSort("#i9", 36.4);
+      rentre("#k9", 36.38);
+
+      /* 10 — shop coupé + SignalConso */
+      morpheEntre("#i10", 36.75);
+      changeTexte("#i10s", "sur un shop déjà coupé", 37.6);
+      sortDuBas("#k10", 39.75);
+      tl.to("#k10 .ic", { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 40.4);
+      morpheSort("#i10", 41.45);
+      rentre("#k10", 41.43);
+
+      /* 11 — no-ship, la nuit */
+      morpheEntre("#i11", 41.8);
+      sortDuBas("#k11", 43.3);
+      tl.fromTo("#k11 .zzz", { opacity: 0, y: 20 }, { opacity: 1, y: -10, duration: 0.6, stagger: 0.3 }, 43.9);
+      tl.to("#k11 .zzz", { opacity: 0, duration: 0.3 }, 45.2);
+      tl.fromTo("#int11", { opacity: 0, scale: 0.4, rotate: -15 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.45, ease: "back.out(2)" }, 45.4);
+      morpheSort("#i11", 46.75);
+      rentre("#k11", 46.73);
+
+      /* 12 — le conseil */
+      morpheEntre("#i12", 47.1);
+      sortDuBas("#k12", 48.3);
+      tl.set("#badge12", { opacity: 0 }, 47.05);
+      tl.fromTo("#badge12", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, 49.6);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
