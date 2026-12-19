@@ -1,0 +1,746 @@
+[
+  {
+    "text": "En",
+    "start": 0,
+    "end": 0.1,
+    "id": "w0"
+  },
+  {
+    "text": "fait",
+    "start": 0.25,
+    "end": 0.31,
+    "id": "w1"
+  },
+  {
+    "text": "ceux",
+    "start": 0.31,
+    "end": 0.52,
+    "id": "w2"
+  },
+  {
+    "text": "qui",
+    "start": 0.52,
+    "end": 0.67,
+    "id": "w3"
+  },
+  {
+    "text": "font",
+    "start": 0.74,
+    "end": 0.88,
+    "id": "w4"
+  },
+  {
+    "text": "du",
+    "start": 0.88,
+    "end": 0.98,
+    "id": "w5"
+  },
+  {
+    "text": "no-chip",
+    "start": 0.98,
+    "end": 1.33,
+    "id": "w6"
+  },
+  {
+    "text": "en",
+    "start": 1.33,
+    "end": 1.43,
+    "id": "w7"
+  },
+  {
+    "text": "e-commerce",
+    "start": 1.43,
+    "end": 2,
+    "id": "w8"
+  },
+  {
+    "text": "c'est",
+    "start": 2,
+    "end": 2.16,
+    "id": "w9"
+  },
+  {
+    "text": "les",
+    "start": 2.16,
+    "end": 2.26,
+    "id": "w10"
+  },
+  {
+    "text": "mêmes",
+    "start": 2.26,
+    "end": 2.44,
+    "id": "w11"
+  },
+  {
+    "text": "qui",
+    "start": 2.44,
+    "end": 2.48,
+    "id": "w12"
+  },
+  {
+    "text": "prennent",
+    "start": 2.56,
+    "end": 2.62,
+    "id": "w13"
+  },
+  {
+    "text": "des",
+    "start": 2.74,
+    "end": 2.92,
+    "id": "w14"
+  },
+  {
+    "text": "produits",
+    "start": 2.92,
+    "end": 3.24,
+    "id": "w15"
+  },
+  {
+    "text": "d'opin",
+    "start": 3.24,
+    "end": 3.6,
+    "id": "w16"
+  },
+  {
+    "text": "en",
+    "start": 3.6,
+    "end": 3.64,
+    "id": "w17"
+  },
+  {
+    "text": "musculation.",
+    "start": 3.64,
+    "end": 4.24,
+    "id": "w18"
+  },
+  {
+    "text": "Payez",
+    "start": 4.49,
+    "end": 4.67,
+    "id": "w19"
+  },
+  {
+    "text": "la",
+    "start": 4.71,
+    "end": 4.87,
+    "id": "w20"
+  },
+  {
+    "text": "vision",
+    "start": 4.87,
+    "end": 5.44,
+    "id": "w21"
+  },
+  {
+    "text": "mais",
+    "start": 5.44,
+    "end": 5.64,
+    "id": "w22"
+  },
+  {
+    "text": "en",
+    "start": 5.64,
+    "end": 5.7,
+    "id": "w23"
+  },
+  {
+    "text": "gros",
+    "start": 5.75,
+    "end": 5.94,
+    "id": "w24"
+  },
+  {
+    "text": "quand",
+    "start": 5.94,
+    "end": 6.13,
+    "id": "w25"
+  },
+  {
+    "text": "tu",
+    "start": 6.19,
+    "end": 6.29,
+    "id": "w26"
+  },
+  {
+    "text": "prends",
+    "start": 6.29,
+    "end": 6.59,
+    "id": "w27"
+  },
+  {
+    "text": "des",
+    "start": 6.59,
+    "end": 6.72,
+    "id": "w28"
+  },
+  {
+    "text": "produits",
+    "start": 6.8,
+    "end": 7.14,
+    "id": "w29"
+  },
+  {
+    "text": "d'opin",
+    "start": 7.14,
+    "end": 7.48,
+    "id": "w30"
+  },
+  {
+    "text": "t'es",
+    "start": 7.48,
+    "end": 7.8,
+    "id": "w31"
+  },
+  {
+    "text": "musclé",
+    "start": 7.8,
+    "end": 8.32,
+    "id": "w32"
+  },
+  {
+    "text": "très",
+    "start": 8.32,
+    "end": 8.53,
+    "id": "w33"
+  },
+  {
+    "text": "rapidement",
+    "start": 8.63,
+    "end": 9.4,
+    "id": "w34"
+  },
+  {
+    "text": "mais",
+    "start": 9.4,
+    "end": 9.66,
+    "id": "w35"
+  },
+  {
+    "text": "par",
+    "start": 9.66,
+    "end": 9.83,
+    "id": "w36"
+  },
+  {
+    "text": "contre",
+    "start": 9.87,
+    "end": 10.22,
+    "id": "w37"
+  },
+  {
+    "text": "à",
+    "start": 10.22,
+    "end": 10.28,
+    "id": "w38"
+  },
+  {
+    "text": "50",
+    "start": 10.28,
+    "end": 10.63,
+    "id": "w39"
+  },
+  {
+    "text": "ans",
+    "start": 10.69,
+    "end": 10.85,
+    "id": "w40"
+  },
+  {
+    "text": "t'es",
+    "start": 10.85,
+    "end": 11.09,
+    "id": "w41"
+  },
+  {
+    "text": "mort",
+    "start": 11.09,
+    "end": 11.4,
+    "id": "w42"
+  },
+  {
+    "text": "et",
+    "start": 11.4,
+    "end": 11.5,
+    "id": "w43"
+  },
+  {
+    "text": "quand",
+    "start": 11.5,
+    "end": 11.75,
+    "id": "w44"
+  },
+  {
+    "text": "tu",
+    "start": 11.75,
+    "end": 11.85,
+    "id": "w45"
+  },
+  {
+    "text": "fais",
+    "start": 11.85,
+    "end": 12.01,
+    "id": "w46"
+  },
+  {
+    "text": "du",
+    "start": 12.14,
+    "end": 12.15,
+    "id": "w47"
+  },
+  {
+    "text": "no-chip",
+    "start": 12.15,
+    "end": 12.47,
+    "id": "w48"
+  },
+  {
+    "text": "t'es",
+    "start": 12.53,
+    "end": 12.69,
+    "id": "w49"
+  },
+  {
+    "text": "très",
+    "start": 12.69,
+    "end": 12.87,
+    "id": "w50"
+  },
+  {
+    "text": "très",
+    "start": 12.93,
+    "end": 13.07,
+    "id": "w51"
+  },
+  {
+    "text": "très",
+    "start": 13.07,
+    "end": 13.19,
+    "id": "w52"
+  },
+  {
+    "text": "rapidement",
+    "start": 13.33,
+    "end": 13.86,
+    "id": "w53"
+  },
+  {
+    "text": "riche",
+    "start": 13.86,
+    "end": 14.15,
+    "id": "w54"
+  },
+  {
+    "text": "et",
+    "start": 14.16,
+    "end": 14.23,
+    "id": "w55"
+  },
+  {
+    "text": "par",
+    "start": 14.23,
+    "end": 14.42,
+    "id": "w56"
+  },
+  {
+    "text": "contre",
+    "start": 14.42,
+    "end": 14.57,
+    "id": "w57"
+  },
+  {
+    "text": "à",
+    "start": 14.57,
+    "end": 14.63,
+    "id": "w58"
+  },
+  {
+    "text": "50",
+    "start": 14.63,
+    "end": 14.82,
+    "id": "w59"
+  },
+  {
+    "text": "ans",
+    "start": 14.9,
+    "end": 14.94,
+    "id": "w60"
+  },
+  {
+    "text": "t'es",
+    "start": 14.94,
+    "end": 15.07,
+    "id": "w61"
+  },
+  {
+    "text": "menthol.",
+    "start": 15.07,
+    "end": 15.5,
+    "id": "w62"
+  },
+  {
+    "text": "En",
+    "start": 15.5,
+    "end": 15.57,
+    "id": "w63"
+  },
+  {
+    "text": "vrai",
+    "start": 15.57,
+    "end": 15.71,
+    "id": "w64"
+  },
+  {
+    "text": "c'est",
+    "start": 15.71,
+    "end": 15.87,
+    "id": "w65"
+  },
+  {
+    "text": "les",
+    "start": 15.87,
+    "end": 15.93,
+    "id": "w66"
+  },
+  {
+    "text": "mêmes",
+    "start": 15.99,
+    "end": 16.15,
+    "id": "w67"
+  },
+  {
+    "text": "genre",
+    "start": 16.15,
+    "end": 16.33,
+    "id": "w68"
+  },
+  {
+    "text": "les",
+    "start": 16.33,
+    "end": 16.43,
+    "id": "w69"
+  },
+  {
+    "text": "gars.",
+    "start": 16.43,
+    "end": 16.64,
+    "id": "w70"
+  },
+  {
+    "text": "En",
+    "start": 16.64,
+    "end": 16.76,
+    "id": "w71"
+  },
+  {
+    "text": "plus",
+    "start": 16.89,
+    "end": 17.01,
+    "id": "w72"
+  },
+  {
+    "text": "les",
+    "start": 17.01,
+    "end": 17.17,
+    "id": "w73"
+  },
+  {
+    "text": "mecs",
+    "start": 17.23,
+    "end": 17.44,
+    "id": "w74"
+  },
+  {
+    "text": "ils",
+    "start": 17.44,
+    "end": 17.63,
+    "id": "w75"
+  },
+  {
+    "text": "se",
+    "start": 17.63,
+    "end": 17.75,
+    "id": "w76"
+  },
+  {
+    "text": "disent",
+    "start": 17.75,
+    "end": 18.1,
+    "id": "w77"
+  },
+  {
+    "text": "nati,",
+    "start": 18.15,
+    "end": 18.5,
+    "id": "w78"
+  },
+  {
+    "text": "ils",
+    "start": 18.5,
+    "end": 18.63,
+    "id": "w79"
+  },
+  {
+    "text": "le",
+    "start": 18.63,
+    "end": 18.71,
+    "id": "w80"
+  },
+  {
+    "text": "mettent",
+    "start": 18.71,
+    "end": 18.97,
+    "id": "w81"
+  },
+  {
+    "text": "en",
+    "start": 18.97,
+    "end": 19.05,
+    "id": "w82"
+  },
+  {
+    "text": "bio",
+    "start": 19.05,
+    "end": 19.12,
+    "id": "w83"
+  },
+  {
+    "text": "nati",
+    "start": 19.2,
+    "end": 19.88,
+    "id": "w84"
+  },
+  {
+    "text": "et",
+    "start": 19.88,
+    "end": 19.99,
+    "id": "w85"
+  },
+  {
+    "text": "ils",
+    "start": 19.99,
+    "end": 20.11,
+    "id": "w86"
+  },
+  {
+    "text": "montrent",
+    "start": 20.17,
+    "end": 20.62,
+    "id": "w87"
+  },
+  {
+    "text": "les",
+    "start": 20.62,
+    "end": 20.78,
+    "id": "w88"
+  },
+  {
+    "text": "physiques",
+    "start": 20.84,
+    "end": 21.31,
+    "id": "w89"
+  },
+  {
+    "text": "de",
+    "start": 21.31,
+    "end": 21.41,
+    "id": "w90"
+  },
+  {
+    "text": "bâtard",
+    "start": 21.41,
+    "end": 21.8,
+    "id": "w91"
+  },
+  {
+    "text": "et",
+    "start": 21.8,
+    "end": 21.9,
+    "id": "w92"
+  },
+  {
+    "text": "de",
+    "start": 21.9,
+    "end": 22.05,
+    "id": "w93"
+  },
+  {
+    "text": "l'autre",
+    "start": 22.05,
+    "end": 22.33,
+    "id": "w94"
+  },
+  {
+    "text": "côté",
+    "start": 22.4,
+    "end": 22.55,
+    "id": "w95"
+  },
+  {
+    "text": "c'est",
+    "start": 22.55,
+    "end": 22.8,
+    "id": "w96"
+  },
+  {
+    "text": "à",
+    "start": 22.8,
+    "end": 22.85,
+    "id": "w97"
+  },
+  {
+    "text": "ceux",
+    "start": 22.85,
+    "end": 23.03,
+    "id": "w98"
+  },
+  {
+    "text": "qui",
+    "start": 23.09,
+    "end": 23.2,
+    "id": "w99"
+  },
+  {
+    "text": "font",
+    "start": 23.2,
+    "end": 23.4,
+    "id": "w100"
+  },
+  {
+    "text": "genre",
+    "start": 23.4,
+    "end": 23.57,
+    "id": "w101"
+  },
+  {
+    "text": "d'envoyer",
+    "start": 23.64,
+    "end": 24.1,
+    "id": "w102"
+  },
+  {
+    "text": "les",
+    "start": 24.1,
+    "end": 24.25,
+    "id": "w103"
+  },
+  {
+    "text": "produits",
+    "start": 24.25,
+    "end": 24.76,
+    "id": "w104"
+  },
+  {
+    "text": "alors",
+    "start": 24.76,
+    "end": 25.02,
+    "id": "w105"
+  },
+  {
+    "text": "qu'ils",
+    "start": 25.02,
+    "end": 25.27,
+    "id": "w106"
+  },
+  {
+    "text": "font",
+    "start": 25.33,
+    "end": 25.53,
+    "id": "w107"
+  },
+  {
+    "text": "du",
+    "start": 25.53,
+    "end": 25.59,
+    "id": "w108"
+  },
+  {
+    "text": "no-chip",
+    "start": 25.73,
+    "end": 26.04,
+    "id": "w109"
+  },
+  {
+    "text": "et",
+    "start": 26.04,
+    "end": 26.16,
+    "id": "w110"
+  },
+  {
+    "text": "ils",
+    "start": 26.29,
+    "end": 26.34,
+    "id": "w111"
+  },
+  {
+    "text": "montrent",
+    "start": 26.34,
+    "end": 26.84,
+    "id": "w112"
+  },
+  {
+    "text": "un",
+    "start": 26.84,
+    "end": 26.96,
+    "id": "w113"
+  },
+  {
+    "text": "lafital",
+    "start": 26.96,
+    "end": 27.39,
+    "id": "w114"
+  },
+  {
+    "text": "de",
+    "start": 27.39,
+    "end": 27.5,
+    "id": "w115"
+  },
+  {
+    "text": "zinzin.",
+    "start": 27.55,
+    "end": 28.02,
+    "id": "w116"
+  },
+  {
+    "text": "Je",
+    "start": 28.02,
+    "end": 28.08,
+    "id": "w117"
+  },
+  {
+    "text": "te",
+    "start": 28.08,
+    "end": 28.14,
+    "id": "w118"
+  },
+  {
+    "text": "jure",
+    "start": 28.14,
+    "end": 28.27,
+    "id": "w119"
+  },
+  {
+    "text": "c'est",
+    "start": 28.27,
+    "end": 28.43,
+    "id": "w120"
+  },
+  {
+    "text": "les",
+    "start": 28.43,
+    "end": 28.52,
+    "id": "w121"
+  },
+  {
+    "text": "mêmes",
+    "start": 28.6,
+    "end": 28.65,
+    "id": "w122"
+  },
+  {
+    "text": "personnes.",
+    "start": 28.78,
+    "end": 29.11,
+    "id": "w123"
+  }
+]

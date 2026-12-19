@@ -5,33 +5,147 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone { position: absolute; left: 50px; right: 50px; top: 295px; display: flex; justify-content: center; }
+      .zone .carte-apple { position: relative; }
+      .rouge { color: #ff8a80; } .vert { color: #7ee2a0; }
+
+      /* comparaison muscu / e-com */
+      .duo { display: flex; gap: 22px; }
+      .col { width: 400px; padding: 18px 22px; border-radius: 28px; background: rgba(255,255,255,0.1); }
+      .col-t { display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 900; margin-bottom: 10px; }
+      .col-t svg { width: 46px; height: 46px; flex: none; }
+      .ligne-c { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; margin-top: 10px; white-space: nowrap; }
+      .ligne-c i { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 20px; font-weight: 900; flex: none; }
+      .egal { align-self: center; font-size: 60px; font-weight: 900; color: rgba(255,255,255,0.8); }
+
+      /* les façades */
+      .facade { display: flex; flex-direction: column; gap: 14px; }
+      .facade-l { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 22px; border-radius: 24px; background: rgba(255,255,255,0.12); font-size: 30px; font-weight: 700; }
+      .facade-l em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 40px; }
+      .tag-faux { padding: 6px 16px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-41</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      video-41 « no-ship = dopage en muscu ». Demande : pas énormément de
+      motion design. DA Apple épurée, sans son : début en sous-titres seuls,
+      deux moments animés :
+      1. la comparaison dopants (muscu) / no-ship (e-com) : très vite
+         musclé / très vite riche ;
+      2. les façades : « natty » + physique de fou / « j'envoie les
+         produits » + lifestyle de zinzin → « les mêmes personnes ».
+      Transcript : « Payez la vision » → « ayez la vision » ; « à 50 ans,
+      t'es rentable » (mot incertain) → « t'es… » ; « nati » → « natty » :
+      à vérifier.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.30" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="25.30"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="25.30" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="25.30" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- 1 — dopants / no-ship -->
+      <div class="clip" id="s1" data-start="5.70" data-duration="7.45" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 12 H20 M7 8 V16 M17 8 V16 M4 10 V14 M20 10 V14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Le no-ship, c'est le dopage</div><div class="ile-sous">de l'e-commerce</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k1" style="width: 960px; padding: 22px 24px">
+            <div class="duo">
+              <div class="col" id="c1">
+                <div class="col-t"><svg viewBox="0 0 24 24"><path d="M3 12 H21 M6 8 V16 M18 8 V16 M3 10 V14 M21 10 V14" stroke="#ff8a80" stroke-width="2.2" stroke-linecap="round"/></svg>Dopants</div>
+                <div class="ligne-c" id="c1a"><i style="background: #34c759; color: #fff">↑</i>musclé très vite</div>
+                <div class="ligne-c" id="c1b"><i style="background: #ff3b30; color: #fff">✕</i>à 50 ans : mort</div>
+              </div>
+              <div class="egal" id="eg">=</div>
+              <div class="col" id="c2">
+                <div class="col-t"><svg viewBox="0 0 24 24"><path d="M3 8 L12 3 L21 8 V17 L12 22 L3 17 Z" fill="none" stroke="#ff8a80" stroke-width="2" stroke-linejoin="round"/><path d="M5 5 L19 19" stroke="#ff8a80" stroke-width="2.2" stroke-linecap="round"/></svg>No-ship</div>
+                <div class="ligne-c" id="c2a"><i style="background: #34c759; color: #fff">↑</i>riche très vite</div>
+                <div class="ligne-c" id="c2b"><i style="background: #ff3b30; color: #fff">✕</i>à 50 ans : …</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- 2 — les façades -->
+      <div class="clip" id="s2" data-start="14.35" data-duration="10.95" data-track-index="1">
+        <div class="ile" id="i2">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="#fff"/><path d="M2 12 C 5 6, 19 6, 22 12 C 19 18, 5 18, 2 12 Z" fill="none" stroke="#fff" stroke-width="2"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Ce qu'ils montrent</div><div class="ile-sous" id="i2s">la façade</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k2" style="width: 900px; padding: 22px 28px">
+            <div class="facade">
+              <div class="facade-l" id="f1"><span>muscu : <em>« natty »</em> + un physique de fou</span><span class="tag-faux" id="t1">FAUX</span></div>
+              <div class="facade-l" id="f2"><span>e-com : <em>« j'envoie »</em> + un lifestyle de zinzin</span><span class="tag-faux" id="t2">FAUX</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="25.30" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.7) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.05 }, t + duree * 0.35);
+      }
+      function morpheSort(sel, t, duree = 0.4) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.16 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.08);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 160, opacity: 0, filter: "blur(14px)", scale: 0.94 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: 80, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, t);
+      }
+      function apparait(sel, t) {
+        tl.fromTo(sel, { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, t);
+      }
+      function changeTexte(sel, texte, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.15 }, t);
+        tl.call(() => { document.querySelector(sel).textContent = texte; }, null, t + 0.15);
+        tl.to(sel, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, t + 0.16);
+      }
+
+      /* 1 — dopants / no-ship */
+      morpheEntre("#i1", 5.75);
+      sortDuBas("#k1", 6.0);
+      tl.set(["#c1a", "#c1b", "#c2", "#eg"], { opacity: 0 }, 5.70);
+      apparait("#c1a", 7.1);
+      apparait("#c1b", 9.2);
+      apparait("#eg", 9.8);
+      apparait("#c2", 10.1);
+      tl.set(["#c2a", "#c2b"], { opacity: 0 }, 5.70);
+      apparait("#c2a", 11.4);
+      apparait("#c2b", 12.4);
+      morpheSort("#i1", 12.75);
+      rentre("#k1", 12.75);
+
+      /* 2 — les façades */
+      morpheEntre("#i2", 14.4);
+      sortDuBas("#k2", 15.3);
+      tl.set(["#f1", "#f2", "#t1", "#t2"], { opacity: 0 }, 14.35);
+      apparait("#f1", 15.8);
+      apparait("#t1", 18.5);
+      apparait("#f2", 20.3);
+      apparait("#t2", 23.7);
+      changeTexte("#i2s", "c'est les mêmes personnes", 24.3);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
