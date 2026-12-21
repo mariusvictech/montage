@@ -5,33 +5,304 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      #rush { transform-origin: 50% 45%; width: 1080px; height: 1920px; object-fit: cover; }
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone { position: absolute; left: 50px; right: 50px; top: 295px; display: flex; justify-content: center; }
+      .zone .carte-apple { position: relative; }
+      .vert { color: #7ee2a0; } .rouge { color: #ff8a80; } .violet { color: #c4a7ff; }
+
+      /* A — J3 */
+      .gros-j { font-weight: 900; font-size: 210px; letter-spacing: -0.05em; line-height: 0.9; display: flex; align-items: baseline; gap: 26px; }
+      .gros-j small { font-size: 42px; font-weight: 800; letter-spacing: 0; line-height: 1.15; }
+      .gros-j small em { display: block; font-style: normal; font-weight: 600; font-size: 32px; color: rgba(255,255,255,0.7); }
+
+      /* B — 2 → 3 boutiques */
+      .boutiques { display: flex; justify-content: center; gap: 26px; align-items: flex-end; }
+      .boutiques svg { width: 170px; height: 150px; }
+      .compteur-b { font-weight: 900; font-size: 120px; line-height: 1; margin-left: 20px; display: flex; align-items: center; }
+      .roul { height: 120px; overflow: hidden; display: inline-block; }
+      .roul-in { display: flex; flex-direction: column; }
+      .roul-in span { height: 120px; line-height: 120px; }
+
+      /* C — la capture floutée */
+      .tel { position: absolute; left: 50%; top: 290px; width: 440px; margin-left: -220px; border-radius: 52px; overflow: hidden; border: 6px solid rgba(255,255,255,0.85); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+      .tel img { display: block; width: 100%; transform-origin: 43% 65.4%; }
+      .vues { position: absolute; left: 50%; top: 1285px; transform: translateX(-50%); padding: 16px 34px; border-radius: 999px; background: #fff; color: #12160f; font-weight: 900; font-size: 52px; white-space: nowrap; display: flex; align-items: center; gap: 14px; }
+      .vues svg { width: 44px; height: 44px; }
+
+      /* D — hooks + appli */
+      .trouve { display: flex; flex-direction: column; gap: 14px; }
+      .trouve-l { display: flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 800; opacity: 0.35; }
+      .trouve-l .rond { width: 58px; height: 58px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; flex: none; }
+      .trouve-l .rond svg { width: 34px; height: 34px; opacity: 0; }
+
+      /* E — l'appli */
+      .appli { display: flex; align-items: center; gap: 26px; }
+      .appli-ic { width: 140px; height: 140px; border-radius: 36px; background: linear-gradient(135deg, #c4a7ff, #6b5cff); display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+      .appli-ic svg { width: 80px; height: 80px; }
+      .appli-nom { font-size: 56px; font-weight: 900; }
+      .appli-nom small { display: block; font-size: 28px; font-weight: 600; color: rgba(255,255,255,0.7); }
+      .critere { display: flex; align-items: center; gap: 16px; margin-top: 14px; font-size: 30px; font-weight: 700; }
+      .critere .nom { width: 230px; }
+      .critere .piste { flex: 1; height: 22px; border-radius: 11px; background: rgba(255,255,255,0.15); overflow: hidden; }
+      .critere .piste span { display: block; height: 100%; width: 100%; border-radius: 11px; transform-origin: 0 50%; }
+      .critere .lbl { width: 220px; font-size: 26px; color: rgba(255,255,255,0.85); white-space: nowrap; }
+
+      /* F — les plateformes */
+      .plates { display: flex; justify-content: center; gap: 20px; }
+      .plate { width: 270px; padding: 18px 14px; border-radius: 28px; background: rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .plate .ic { width: 90px; height: 90px; border-radius: 24px; display: flex; align-items: center; justify-content: center; }
+      .plate .ic svg { width: 56px; height: 56px; }
+      .plate .nom { font-size: 30px; font-weight: 900; }
+      .plate .etat { font-size: 24px; font-weight: 800; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.16); white-space: nowrap; }
+      .chauffe { width: 100%; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.15); overflow: hidden; }
+      .chauffe span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ffd36e, #ff8a3d); transform-origin: 0 50%; }
+
+      /* G — like + abonne-toi */
+      .cta { display: flex; align-items: center; justify-content: center; gap: 30px; }
+      .coeur { width: 110px; height: 110px; }
+      .abo { padding: 22px 40px; border-radius: 999px; background: #ff3b5c; color: #fff; font-size: 38px; font-weight: 800; display: flex; align-items: center; gap: 12px; position: relative; overflow: hidden; }
+      .abo svg { width: 34px; height: 34px; }
+      .abo .ok { position: absolute; inset: 0; border-radius: 999px; background: rgba(60,60,60,0.95); display: flex; align-items: center; justify-content: center; gap: 12px; opacity: 0; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-43</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      video-43 « J3 de l'organique IA : 5 000 vues ». DA Apple, sans son,
+      motion design fourni (dans la lignée des dernières).
+      Capture du profil TikTok entièrement floutée (nom, pseudo, stats, bio,
+      lien, photo, vidéos, île dynamique) : seul le compteur « ▷ 4 945 »
+      reste net, entouré en rouge (assets/capture-floutee.jpg). Il dit
+      « 5 000 vues » : la pastille affiche « ≈ 5 000 vues ».
+      Transcript : « Aujourd'hui 3 » → « aujourd'hui J3 » ; appli « Muse »
+      gardée telle que transcrite : à vérifier.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.96" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="24.96"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="24.96" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="24.96" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- A — J3 -->
+      <div class="clip" id="sA" data-start="0" data-duration="1.90" data-track-index="1">
+        <div class="zone">
+          <div class="carte-apple" id="kA" style="width: 780px; padding: 20px 44px">
+            <div class="gros-j"><span class="violet">J3</span><small>pour chiffrer<em>sur l'organique IA</em></small></div>
+          </div>
         </div>
       </div>
+
+      <!-- B — 2 → 3 boutiques -->
+      <div class="clip" id="sB" data-start="1.90" data-duration="2.25" data-track-index="1">
+        <div class="ile" id="iB">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 9 L5 4 H19 L21 9 Z" fill="#7ee2a0"/><rect x="4" y="10" width="16" height="10" rx="2" fill="#fff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mes boutiques</div><div class="ile-sous" id="iBs">hier</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kB" style="width: 900px; padding: 24px 30px">
+            <div class="boutiques">
+              <svg viewBox="0 0 100 90"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#7ee2a0"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#b5f0c9"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#8ec5ff"/></svg>
+              <svg viewBox="0 0 100 90"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#8ec5ff"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#c4e0ff"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#7ee2a0"/></svg>
+              <svg viewBox="0 0 100 90" id="b3"><path d="M8 30 L16 8 H84 L92 30 Z" fill="#c4a7ff"/><path d="M8 30 H92 V36 Q50 46 8 36 Z" fill="#e2d6ff"/><rect x="14" y="38" width="72" height="48" rx="6" fill="rgba(255,255,255,0.92)"/><rect x="40" y="56" width="20" height="30" rx="3" fill="#ffb36b"/></svg>
+              <div class="compteur-b"><span class="roul"><span class="roul-in" id="rB"><span>2</span><span class="violet">3</span></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C — 5 000 vues (capture floutée) -->
+      <div class="clip" id="sC" data-start="4.15" data-duration="3.65" data-track-index="1">
+        <div class="ile" id="iC">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M8 5 V19 L19 12 Z" fill="#fff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">2ᵉ vidéo du shop 2</div><div class="ile-sous">sur TikTok</div></div>
+        </div>
+        <div class="tel" id="telC"><img src="assets/capture-floutee.jpg" alt="" /></div>
+        <div class="vues" id="vuesC"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="#12160f"/><path d="M2 12 C 5 6, 19 6, 22 12 C 19 18, 5 18, 2 12 Z" fill="none" stroke="#12160f" stroke-width="2"/></svg>≈ <span id="cV">0</span> vues</div>
+      </div>
+
+      <!-- D — les bons hooks, la bonne appli -->
+      <div class="clip" id="sD" data-start="7.80" data-duration="3.00" data-track-index="1">
+        <div class="ile" id="iD">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 15 L20 20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">J'ai trouvé</div><div class="ile-sous">je pense</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kD" style="width: 700px; padding: 26px 40px">
+            <div class="trouve">
+              <div class="trouve-l" id="t1"><div class="rond"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#12301e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>les bons hooks</div>
+              <div class="trouve-l" id="t2"><div class="rond"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#12301e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>la bonne application</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E — la meilleure appli -->
+      <div class="clip" id="sE" data-start="10.80" data-duration="4.70" data-track-index="1">
+        <div class="ile" id="iE">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 2 L14.6 8.6 L21.6 9 L16.2 13.4 L18 20.4 L12 16.5 L6 20.4 L7.8 13.4 L2.4 9 L9.4 8.6 Z" fill="#ffd36e"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">La meilleure appli</div><div class="ile-sous">j'ai tout testé</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kE" style="width: 880px; padding: 24px 36px">
+            <div class="appli" id="apE">
+              <div class="appli-ic"><svg viewBox="0 0 24 24"><path d="M12 2 L13.8 9.2 L21 11 L13.8 12.8 L12 20 L10.2 12.8 L3 11 L10.2 9.2 Z" fill="#fff"/></svg></div>
+              <div class="appli-nom">Muse<small>vidéos IA</small></div>
+            </div>
+            <div class="critere" id="cr1"><div class="nom">le rendu</div><div class="piste"><span id="pr1" style="background: #7ee2a0"></span></div><div class="lbl">ultra réaliste</div></div>
+            <div class="critere" id="cr2"><div class="nom">les voix</div><div class="piste"><span id="pr2" style="background: #ffd36e"></span></div><div class="lbl">ça va aussi</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F — TikTok, Insta qui chauffe, Facebook -->
+      <div class="clip" id="sF" data-start="15.50" data-duration="6.65" data-track-index="1">
+        <div class="ile" id="iF">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#7ee2a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Plutôt content</div><div class="ile-sous" id="iFs">pour l'instant</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kF" style="width: 940px; padding: 22px 22px">
+            <div class="plates">
+              <div class="plate" id="pl1"><div class="ic" style="background: #111"><svg viewBox="0 0 24 24"><path d="M13 4 V15 A3 3 0 1 1 10 12" fill="none" stroke="#25f4ee" stroke-width="2.2"/><path d="M13 4 C 13.5 6.5, 15.5 8, 18 8" fill="none" stroke="#fe2c55" stroke-width="2.2"/></svg></div><div class="nom">TikTok</div><div class="etat" style="background: #34c759">je poste ici</div></div>
+              <div class="plate" id="pl2"><div class="ic" style="background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="#fff"/></svg></div><div class="nom">Instagram</div><div class="chauffe"><span id="ch2"></span></div><div class="etat">en train de chauffer</div></div>
+              <div class="plate" id="pl3"><div class="ic" style="background: #1877f2"><svg viewBox="0 0 24 24"><path d="M14 8 H16 V5 H14 C 11.8 5, 10.5 6.5, 10.5 8.5 V10 H8.5 V13 H10.5 V20 H13.5 V13 H15.8 L16.2 10 H13.5 V8.8 C 13.5 8.3, 13.7 8, 14 8 Z" fill="#fff"/></svg></div><div class="nom">Facebook</div><div class="chauffe"><span id="ch3"></span></div><div class="etat">2-3 jours à chauffer</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- G — like + abonne-toi -->
+      <div class="clip" id="sG" data-start="22.25" data-duration="2.71" data-track-index="1">
+        <div class="ile" id="iG">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M6 3 V21 M6 4 H18 L15 8 L18 12 H6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Mes premières ventes</div><div class="ile-sous">suis l'aventure</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kG" style="width: 700px; padding: 26px 36px">
+            <div class="cta">
+              <svg class="coeur" id="coeurG" viewBox="0 0 24 24"><path d="M12 21 C 3 14.5, 2 9, 5.5 6 C 8.2 3.8, 11 5.5, 12 7.8 C 13 5.5, 15.8 3.8, 18.5 6 C 22 9, 21 14.5, 12 21 Z" fill="rgba(255,255,255,0.35)"/></svg>
+              <div class="abo" id="aboG"><svg viewBox="0 0 24 24"><path d="M12 5 V19 M5 12 H19" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>S'abonner<div class="ok" id="okG"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#7ee2a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Abonné</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="24.96" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.55) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, stagger: 0.05 }, t + duree * 0.3);
+      }
+      function morpheSort(sel, t, duree = 0.28) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.1 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.04);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 170, opacity: 0, filter: "blur(14px)", scale: 0.9 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.55, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: -60, opacity: 0, filter: "blur(12px)", scale: 0.95, duration: 0.28, ease: "power2.in" }, t);
+      }
+      function changeTexte(sel, texte, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.call(() => { document.querySelector(sel).textContent = texte; }, null, t + 0.12);
+        tl.to(sel, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, t + 0.13);
+      }
+      function coche(sel, t) {
+        tl.to(sel, { opacity: 1, duration: 0.2 }, t);
+        tl.to(`${sel} .rond`, { backgroundColor: "#7ee2a0", borderColor: "#7ee2a0", duration: 0.2 }, t);
+        tl.fromTo(`${sel} .rond svg`, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 0.05);
+      }
+
+      /* Cadrage : punch-in / punch-out à chaque coupe */
+      const coupes = [0, 1.867, 4.1, 7.733, 10.833, 13.0, 15.533, 19.466, 22.1, 24.96];
+      for (let k = 0; k < coupes.length - 1; k++) {
+        const s = k % 2 ? 1.1 : 1.0;
+        tl.set("#rush", { scale: s }, coupes[k]);
+        tl.to("#rush", { scale: s + 0.025, duration: coupes[k + 1] - coupes[k] - 0.02, ease: "none" }, coupes[k] + 0.001);
+      }
+
+      /* A — J3 */
+      tl.fromTo("#kA", { opacity: 0, scale: 0.6, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.8)" }, 0.2);
+      tl.fromTo("#kA .violet", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2.5)" }, 0.4);
+      rentre("#kA", 1.62);
+
+      /* B — 2 → 3 boutiques */
+      morpheEntre("#iB", 1.95);
+      sortDuBas("#kB", 2.0);
+      tl.set("#b3", { opacity: 0 }, 1.9);
+      changeTexte("#iBs", "aujourd'hui", 3.4);
+      tl.fromTo("#b3", { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2.5)" }, 3.6);
+      tl.to("#rB", { y: -120, duration: 0.35, ease: "expo.inOut" }, 3.5);
+      morpheSort("#iB", 3.88);
+      rentre("#kB", 3.86);
+
+      /* C — capture floutée + 5 000 vues */
+      morpheEntre("#iC", 4.2);
+      tl.fromTo("#telC", { opacity: 0, y: 220, scale: 0.85, filter: "blur(14px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 4.5);
+      tl.fromTo("#vuesC", { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 6.4);
+      const ov = { v: 0 };
+      tl.fromTo(ov, { v: 0 }, { v: 5000, duration: 0.9, ease: "power3.out", onUpdate() {
+        document.querySelector("#cV").textContent = Math.round(ov.v).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
+      } }, 6.5);
+      tl.fromTo("#telC img", { scale: 1 }, { scale: 2.6, duration: 0.8, ease: "power3.inOut" }, 5.6);
+      morpheSort("#iC", 7.5);
+      tl.to(["#telC", "#vuesC"], { opacity: 0, y: -60, filter: "blur(12px)", duration: 0.28, ease: "power2.in" }, 7.48);
+
+      /* D — hooks + appli */
+      morpheEntre("#iD", 7.85);
+      sortDuBas("#kD", 7.9);
+      coche("#t1", 8.95);
+      coche("#t2", 10.2);
+      morpheSort("#iD", 10.55);
+      rentre("#kD", 10.52);
+
+      /* E — la meilleure appli */
+      morpheEntre("#iE", 10.85);
+      sortDuBas("#kE", 11.0);
+      tl.set(["#apE", "#cr1", "#cr2"], { opacity: 0 }, 10.8);
+      tl.fromTo("#apE", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.5)" }, 12.4);
+      tl.fromTo("#apE .appli-ic", { rotate: -15 }, { rotate: 0, duration: 0.5, ease: "back.out(3)" }, 12.4);
+      tl.to("#cr1", { opacity: 1, duration: 0.25 }, 13.6);
+      tl.fromTo("#pr1", { scaleX: 0 }, { scaleX: 0.95, duration: 0.6, ease: "power2.out" }, 13.9);
+      tl.to("#cr2", { opacity: 1, duration: 0.25 }, 14.65);
+      tl.fromTo("#pr2", { scaleX: 0 }, { scaleX: 0.65, duration: 0.5, ease: "power2.out" }, 14.8);
+      morpheSort("#iE", 15.25);
+      rentre("#kE", 15.22);
+
+      /* F — plateformes */
+      morpheEntre("#iF", 15.55);
+      sortDuBas("#kF", 16.4);
+      tl.set(["#pl1", "#pl2", "#pl3"], { opacity: 0 }, 15.5);
+      changeTexte("#iFs", "je ne poste que sur TikTok", 16.6);
+      tl.fromTo("#pl1", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, 16.9);
+      tl.fromTo("#pl2", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, 18.1);
+      tl.fromTo("#ch2", { scaleX: 0 }, { scaleX: 0.55, duration: 1.0, ease: "power1.inOut" }, 18.5);
+      tl.fromTo("#pl3", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, 19.95);
+      tl.fromTo("#ch3", { scaleX: 0 }, { scaleX: 0.2, duration: 0.8, ease: "power1.inOut" }, 20.9);
+      changeTexte("#iFs", "le temps de chauffer les comptes", 20.9);
+      morpheSort("#iF", 21.85);
+      rentre("#kF", 21.83);
+
+      /* G — like + abonne-toi */
+      morpheEntre("#iG", 22.3);
+      sortDuBas("#kG", 23.3);
+      tl.to("#coeurG path", { fill: "#ff3b5c", duration: 0.2 }, 24.25);
+      tl.fromTo("#coeurG", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1 }, 24.25);
+      tl.to("#okG", { opacity: 1, duration: 0.2 }, 24.55);
+      tl.fromTo("#aboG", { scale: 1 }, { scale: 0.94, duration: 0.1, yoyo: true, repeat: 1 }, 24.5);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
