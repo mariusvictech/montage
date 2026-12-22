@@ -1,0 +1,94 @@
+{
+  "source": "/home/user/montage/video-44/assets/rush.MOV",
+  "duration": 63.925,
+  "kept": 55.1,
+  "removed": 8.825,
+  "cuts": 19,
+  "voiceLevelDb": -6.1,
+  "thresholdDb": -28.1,
+  "minSilence": 0.25,
+  "breath": 0.05,
+  "retires": [],
+  "segments": [
+    {
+      "start": 0,
+      "end": 15.867
+    },
+    {
+      "start": 16.133,
+      "end": 17.567
+    },
+    {
+      "start": 18.267,
+      "end": 22.133
+    },
+    {
+      "start": 23.1,
+      "end": 26.8
+    },
+    {
+      "start": 27,
+      "end": 28.8
+    },
+    {
+      "start": 29.967,
+      "end": 33.867
+    },
+    {
+      "start": 34.067,
+      "end": 37.2
+    },
+    {
+      "start": 37.567,
+      "end": 40.267
+    },
+    {
+      "start": 40.867,
+      "end": 42.733
+    },
+    {
+      "start": 43,
+      "end": 46.233
+    },
+    {
+      "start": 46.533,
+      "end": 48
+    },
+    {
+      "start": 48.2,
+      "end": 49.333
+    },
+    {
+      "start": 49.767,
+      "end": 52.2
+    },
+    {
+      "start": 52.5,
+      "end": 54.167
+    },
+    {
+      "start": 54.367,
+      "end": 56.367
+    },
+    {
+      "start": 56.933,
+      "end": 57.933
+    },
+    {
+      "start": 58.4,
+      "end": 59.3
+    },
+    {
+      "start": 59.467,
+      "end": 60.4
+    },
+    {
+      "start": 60.867,
+      "end": 61.767
+    },
+    {
+      "start": 62.733,
+      "end": 63.9
+    }
+  ]
+}
