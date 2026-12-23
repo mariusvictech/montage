@@ -50,8 +50,8 @@
       video-45 « métaphysique de l'argent » (module de l'accompagnement de
       Gaspard Grosjean, avec Sacha Layn). Demande : motion design quand il
       explique un principe un peu compliqué, rien de chargé quand il parle
-      simplement. DA Apple, sans son. Les deux « en fait » inutiles (vers
-      56 s et 62 s) sont coupés de la vidéo.
+      simplement. DA Apple, sans son. Le « en fait » inutile vers 56 s est coupé
+      (celui de « sur les réseaux, en fait » est gardé, à sa demande).
       - profils Instagram de Gaspard Grosjean et de Sacha Layn quand il les
         cite (en-têtes seulement ; ligne « Suivi par … » coupée) ;
       - tout part du cerveau : l'argent… mais ça marche pour tout ;
@@ -63,11 +63,11 @@
       suive » → « va le suivre » ; « tu apprends du positif » → « t'apporter
       du positif » : à vérifier.
     -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="67.80" data-width="1080" data-height="1920">
-      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="67.80"></video>
-      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="67.80" data-volume="1"></audio>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68.08" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="68.08"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="68.08" data-volume="1"></audio>
 
-      <div class="clip" id="voile" data-start="0" data-duration="67.80" data-track-index="0">
+      <div class="clip" id="voile" data-start="0" data-duration="68.08" data-track-index="0">
         <div class="voile-apple"></div>
       </div>
 
@@ -157,14 +157,14 @@
       </div>
 
       <!-- pourquoi je fais des vidéos (île seule) -->
-      <div class="clip" id="s3" data-start="57.00" data-duration="4.60" data-track-index="1">
+      <div class="clip" id="s3" data-start="57.00" data-duration="5.10" data-track-index="1">
         <div class="ile" id="i3">
           <svg class="ile-icone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 9 V15 L15 12 Z" fill="#fff"/></svg>
           <div class="ile-bloc"><div class="ile-titre">Pourquoi je fais des vidéos</div><div class="ile-sous" id="i3s">l'identité d'un mec à 100K net / mois</div></div>
         </div>
       </div>
 
-      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="67.80" data-track-index="5"></div>
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="68.08" data-track-index="5"></div>
     </div>
 
     <script>
@@ -197,7 +197,7 @@
       }
 
       /* Cadrage : punch-in léger à chaque coupe */
-      const coupes = [0, 2.8, 5.0, 6.834, 10.367, 12.3, 13.934, 17.834, 21.601, 23.835, 24.535, 28.502, 35.235, 38.068, 41.935, 43.035, 46.468, 50.201, 52.301, 54.168, 55.735, 55.85, 56.928, 60.995, 61.59, 61.705, 62.472, 63.872, 65.705, 67.80];
+      const coupes = [0, 2.8, 5.0, 6.834, 10.367, 12.3, 13.934, 17.834, 21.601, 23.835, 24.535, 28.502, 35.235, 38.068, 41.935, 43.035, 46.468, 50.201, 52.301, 54.168, 55.735, 55.85, 56.928, 60.995, 61.995, 62.762, 64.162, 65.995, 68.08];
       for (let k = 0; k < coupes.length - 1; k++) tl.set("#rush", { scale: k % 2 ? 1.08 : 1.0 }, coupes[k]);
 
       /* Gaspard Grosjean */
@@ -273,7 +273,7 @@
       /* pourquoi je fais des vidéos */
       morpheEntre("#i3", 57.6);
       changeTexte("#i3s", "il est sur les réseaux", 60.6);
-      morpheSort("#i3", 61.3);
+      morpheSort("#i3", 61.75);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
