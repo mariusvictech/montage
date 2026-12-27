@@ -5,33 +5,251 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      #rush { transform-origin: 50% 45%; width: 1080px; height: 1920px; object-fit: cover; }
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone { position: absolute; left: 50px; right: 50px; top: 295px; display: flex; justify-content: center; }
+      .zone .carte-apple { position: relative; }
+      .vert { color: #7ee2a0; } .rouge { color: #ff8a80; } .violet { color: #c4a7ff; } .or { color: #ffd36e; }
+
+      /* les vidéos IA incrustées */
+      .tel { position: absolute; left: 50%; top: 240px; width: 540px; height: 960px; margin-left: -270px; border-radius: 46px; overflow: hidden; border: 6px solid rgba(255,255,255,0.85); box-shadow: 0 30px 80px rgba(0,0,0,0.5); background: #000; }
+      .tel video { position: relative !important; inset: auto !important; display: block; width: 100%; height: 100%; object-fit: cover; }
+      .etiq { position: absolute; left: 50%; top: 1225px; transform: translateX(-50%); padding: 10px 24px; border-radius: 999px; background: #fff; color: #12160f; font-weight: 800; font-size: 30px; white-space: nowrap; }
+      .tampon-ia { position: absolute; left: 640px; top: 300px; padding: 10px 20px; border-radius: 18px; background: #c4a7ff; color: #12160f; font-weight: 900; font-size: 34px; transform: rotate(7deg); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+
+      /* la réaction de la famille */
+      .bulles { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+      .bulle { padding: 16px 24px; border-radius: 8px 30px 30px 30px; background: rgba(255,255,255,0.92); color: #12160f; font-size: 30px; font-weight: 800; }
+      .bulle.droite { align-self: flex-end; border-radius: 30px 8px 30px 30px; background: #c4a7ff; }
+      .famille { display: flex; gap: 10px; }
+      .famille span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; }
+      .famille svg { width: 64px; height: 64px; }
+
+      /* la frise de l'IA */
+      .frise { position: relative; width: 880px; height: 300px; }
+      .frise svg.courbe { position: absolute; inset: 0; }
+      .etape { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 26px; font-weight: 800; white-space: nowrap; }
+      .etape i { display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+      .etape small { font-size: 22px; font-weight: 600; color: rgba(255,255,255,0.7); }
+      .gros-q { position: absolute; right: 10px; top: -10px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 120px; line-height: 1; color: #ffd36e; }
+
+      /* MAINTENANT */
+      .maintenant { font-weight: 900; font-size: 118px; letter-spacing: -0.04em; line-height: 1; text-align: center; display: flex; justify-content: center; }
+      .maintenant span { display: inline-block; }
+      .sous-m { text-align: center; font-size: 36px; font-weight: 700; color: rgba(255,255,255,0.85); margin-top: 10px; }
+
+      /* J+7 */
+      .progres { display: flex; align-items: center; gap: 24px; }
+      .jour { font-weight: 900; font-size: 96px; line-height: 1; }
+      .piste-p { flex: 1; height: 26px; border-radius: 13px; background: rgba(255,255,255,0.15); overflow: hidden; }
+      .piste-p span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #c4a7ff, #7ee2a0); transform-origin: 0 50%; }
+      .lbl-p { margin-top: 12px; display: flex; justify-content: space-between; font-size: 26px; font-weight: 700; color: rgba(255,255,255,0.8); }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-48</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      video-48 « en 2027, l'IA va tout exploser ». Demande : pas trop de
+      motion design au début, beaucoup ensuite pour expliquer ; remettre la
+      vidéo Muse, et un extrait de la nouvelle vidéo envoyée — comme il parle
+      deux fois des vidéos IA, on alterne : la nouvelle vidéo la 1re fois,
+      Muse la 2e. Les deux sans son ; la bulle « Répondre au commentaire
+      de … » de la nouvelle vidéo est floutée. DA Apple, sans son ajouté.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.13" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="38.13"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="38.13" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="38.13" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- 1 — 2027 (île seule) -->
+      <div class="clip" id="s1" data-start="2.00" data-duration="2.40" data-track-index="1">
+        <div class="ile" id="i1">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 2 L13.8 9.2 L21 11 L13.8 12.8 L12 20 L10.2 12.8 L3 11 L10.2 9.2 Z" fill="#c4a7ff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">En 2027</div><div class="ile-sous">l'IA va tout exploser</div></div>
         </div>
       </div>
+
+      <!-- 2 — au repas de Noël (île seule) -->
+      <div class="clip" id="s2" data-start="4.50" data-duration="3.80" data-track-index="1">
+        <div class="ile" id="i2">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 2 L18 12 H15 L19 18 H5 L9 12 H6 Z" fill="#7ee2a0"/><rect x="11" y="18" width="2" height="4" fill="#c9a27e"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Au repas de Noël</div><div class="ile-sous" id="i2s">j'ai montré mes vidéos IA à ma famille</div></div>
+        </div>
+      </div>
+
+      <!-- 3 — la nouvelle vidéo (1re mention) -->
+      <div id="s3">
+        <div class="tel" id="tel3"><video id="v3" class="clip" src="assets/exemple-extrait.mp4" muted playsinline data-start="8.30" data-duration="5.70" data-track-index="2"></video></div>
+        <div class="etiq" id="et3">personne n'aurait pu deviner</div>
+        <div class="tampon-ia" id="ti3">100 % IA</div>
+      </div>
+
+      <!-- 4 — « c'est pas possible » -->
+      <div class="clip" id="s4" data-start="14.95" data-duration="5.90" data-track-index="1">
+        <div class="ile" id="i4">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 5 H20 V16 H9 L5 20 V16 H4 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">À chaque fois</div><div class="ile-sous" id="i4s">la même réaction</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k4" style="width: 860px; padding: 24px 30px">
+            <div class="bulles">
+              <div class="famille" id="fam"><span><svg viewBox="0 0 60 60"><circle cx="30" cy="24" r="10" fill="rgba(255,255,255,0.85)"/><path d="M10 56 C 12 40, 48 40, 50 56 Z" fill="rgba(255,255,255,0.85)"/></svg></span><span><svg viewBox="0 0 60 60"><circle cx="30" cy="24" r="10" fill="rgba(255,255,255,0.85)"/><path d="M10 56 C 12 40, 48 40, 50 56 Z" fill="rgba(255,255,255,0.85)"/></svg></span><span><svg viewBox="0 0 60 60"><circle cx="30" cy="24" r="10" fill="rgba(255,255,255,0.85)"/><path d="M10 56 C 12 40, 48 40, 50 56 Z" fill="rgba(255,255,255,0.85)"/></svg></span></div>
+              <div class="bulle" id="bu1">« C'est pas possible ! »</div>
+              <div class="bulle" id="bu2">« C'est pas de l'IA ! »</div>
+              <div class="bulle droite" id="bu3">→ tu peux leur vendre ce que tu veux en vidéo IA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 — Muse (2e mention) -->
+      <div id="s5">
+        <div class="tel" id="tel5"><video id="v5" class="clip" src="assets/muse.mp4" muted playsinline data-start="21.10" data-duration="4.30" data-track-index="2"></video></div>
+        <div class="etiq" id="et5">ça ne date que de 2 semaines</div>
+      </div>
+
+      <!-- 6 — la progression de l'IA -->
+      <div class="clip" id="s6" data-start="25.45" data-duration="4.95" data-track-index="1">
+        <div class="ile" id="i6">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M3 18 C 9 18, 14 15, 21 4" fill="none" stroke="#7ee2a0" stroke-width="2.4" stroke-linecap="round"/><path d="M15 4 H21 V10" fill="none" stroke="#7ee2a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">L'avancée de l'IA</div><div class="ile-sous" id="i6s">en un an</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k6" style="width: 940px; padding: 16px 30px">
+            <div class="frise">
+              <svg class="courbe" viewBox="0 0 880 300"><path id="c6" d="M40 250 C 300 245, 520 220, 640 150 S 800 40, 840 20" fill="none" stroke="url(#g6)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/><defs><linearGradient id="g6" x1="0" x2="1"><stop offset="0" stop-color="#8ec5ff"/><stop offset="1" stop-color="#7ee2a0"/></linearGradient></defs></svg>
+              <div class="etape" id="t1" style="left: 0px; top: 200px"><i></i>début 2026</div>
+              <div class="etape" id="t2" style="left: 460px; top: 150px"><i></i>fin 2026<small>aujourd'hui</small></div>
+              <div class="etape" id="t3" style="left: 650px; top: 30px">fin 2027</div>
+              <div class="gros-q" id="q6">?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 — c'est MAINTENANT -->
+      <div class="clip" id="s7" data-start="30.45" data-duration="2.10" data-track-index="1">
+        <div class="zone" style="top: 280px">
+          <div class="carte-apple" id="k7" style="width: 900px; padding: 26px 30px 24px">
+            <div class="maintenant" id="mt"><span>M</span><span>A</span><span>I</span><span>N</span><span>T</span><span>E</span><span>N</span><span>A</span><span>N</span><span>T</span></div>
+            <div class="sous-m">qu'il faut se mettre à l'organique IA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 — une semaine que j'y suis -->
+      <div class="clip" id="s8" data-start="32.60" data-duration="5.53" data-track-index="1">
+        <div class="ile" id="i8">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M6 3 V21 M6 4 H18 L15 8 L18 12 H6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Suis mon avancée</div><div class="ile-sous" id="i8s">mes premiers chiffres arrivent</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="k8" style="width: 860px; padding: 24px 36px">
+            <div class="progres"><div class="jour violet">J+7</div><div class="piste-p"><span id="p8"></span></div></div>
+            <div class="lbl-p"><span>une semaine que j'y suis</span><span id="l8">premiers chiffres →</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="38.13" data-track-index="5"></div>
     </div>
+
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.6) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.05 }, t + duree * 0.3);
+      }
+      function morpheSort(sel, t, duree = 0.3) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.05);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 170, opacity: 0, filter: "blur(14px)", scale: 0.92 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: -60, opacity: 0, filter: "blur(12px)", scale: 0.95, duration: 0.3, ease: "power2.in" }, t);
+      }
+      function changeTexte(sel, texte, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.call(() => { document.querySelector(sel).textContent = texte; }, null, t + 0.12);
+        tl.to(sel, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, t + 0.13);
+      }
+      function pop(sel, t) {
+        tl.fromTo(sel, { opacity: 0, y: 24, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+      }
+      function telEntre(tel, et, t) {
+        tl.fromTo(tel, { opacity: 0, y: 200, scale: 0.85, filter: "blur(14px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, t);
+        tl.fromTo(et, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, t + 0.3);
+      }
+
+      /* Cadrage : punch-in léger à chaque coupe (plus marqué à partir de l'explication) */
+      const coupes = [0, 4.567, 8.3, 9.4, 9.967, 13.934, 15.067, 16.9, 18.6, 20.734, 23.367, 25.401, 29.035, 30.402, 32.535, 36.535, 37.368, 38.13];
+      for (let k = 0; k < coupes.length - 1; k++) tl.set("#rush", { scale: k % 2 ? (coupes[k] > 14 ? 1.1 : 1.06) : 1.0 }, coupes[k]);
+
+      tl.set(["#tel3", "#et3", "#ti3", "#tel5", "#et5"], { opacity: 0 }, 0);
+
+      /* 1, 2 — début léger */
+      morpheEntre("#i1", 2.05);
+      morpheSort("#i1", 4.1);
+      morpheEntre("#i2", 4.55);
+      changeTexte("#i2s", "des gens de 45 ans", 7.0);
+      morpheSort("#i2", 8.0);
+
+      /* 3 — la nouvelle vidéo */
+      telEntre("#tel3", "#et3", 8.3);
+      tl.fromTo("#ti3", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 11.3);
+      tl.to(["#tel3", "#et3", "#ti3"], { opacity: 0, y: -60, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, 13.7);
+
+      /* 4 — la réaction */
+      morpheEntre("#i4", 15.0);
+      sortDuBas("#k4", 15.1);
+      tl.set(["#fam", "#bu1", "#bu2", "#bu3"], { opacity: 0 }, 14.95);
+      pop("#fam", 15.3);
+      pop("#bu1", 15.75);
+      pop("#bu2", 16.4);
+      changeTexte("#i4s", "à cette génération", 17.7);
+      pop("#bu3", 18.8);
+      morpheSort("#i4", 20.55);
+      rentre("#k4", 20.53);
+
+      /* 5 — Muse */
+      telEntre("#tel5", "#et5", 21.1);
+      tl.to(["#tel5", "#et5"], { opacity: 0, y: -60, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, 25.1);
+
+      /* 6 — l'avancée */
+      morpheEntre("#i6", 25.5);
+      sortDuBas("#k6", 25.6);
+      tl.set(["#t1", "#t2", "#t3", "#q6"], { opacity: 0 }, 25.45);
+      tl.to("#c6", { strokeDashoffset: 0, duration: 3.2, ease: "power1.in" }, 26.0);
+      pop("#t1", 26.8);
+      pop("#t2", 27.7);
+      pop("#t3", 29.2);
+      tl.fromTo("#q6", { opacity: 0, scale: 0.3, rotate: -20 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.45, ease: "back.out(2.5)" }, 29.6);
+      changeTexte("#i6s", "ça va être quoi fin 2027 ?", 29.3);
+      morpheSort("#i6", 30.15);
+      rentre("#k6", 30.13);
+
+      /* 7 — MAINTENANT */
+      sortDuBas("#k7", 30.5);
+      tl.fromTo("#mt span", { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, stagger: 0.04, ease: "back.out(2.5)" }, 30.65);
+      rentre("#k7", 32.3);
+
+      /* 8 — J+7 */
+      morpheEntre("#i8", 32.65);
+      sortDuBas("#k8", 33.4);
+      tl.fromTo("#p8", { scaleX: 0 }, { scaleX: 0.15, duration: 0.8, ease: "power2.out" }, 34.2);
+      tl.fromTo("#l8", { opacity: 0.3 }, { opacity: 1, duration: 0.3 }, 36.5);
+      changeTexte("#i8s", "like et abonne-toi", 37.4);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
