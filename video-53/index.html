@@ -5,33 +5,341 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="./vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="./identity.css" />
+    <link rel="stylesheet" href="./apple.css" />
+    <style>
+      #rush { transform-origin: 50% 45%; width: 1080px; height: 1920px; object-fit: cover; }
+      .ile-bloc { display: flex; flex-direction: column; justify-content: center; }
+      .zone { position: absolute; left: 50px; right: 50px; top: 330px; display: flex; justify-content: center; }
+      .zone .carte-apple { position: relative; }
+      .vert { color: #7ee2a0; } .rouge { color: #ff8a80; } .violet { color: #c4a7ff; }
+
+      /* A — Google Ads → organique IA */
+      .duo { display: flex; align-items: center; gap: 26px; }
+      .bloc { width: 330px; padding: 20px 14px; border-radius: 30px; background: rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 32px; font-weight: 900; text-align: center; }
+      .bloc svg { width: 150px; height: 130px; }
+      .fleche { width: 110px; height: 40px; }
+
+      /* B/C/G — les shops */
+      .rangee { display: flex; gap: 14px; justify-content: center; }
+      .sh { position: relative; width: 108px; height: 108px; border-radius: 26px; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; }
+      .sh svg { width: 66px; height: 60px; }
+      .sh .croix { position: absolute; inset: 0; width: 108px; height: 108px; }
+      .pied { margin-top: 16px; text-align: center; font-size: 40px; font-weight: 900; }
+
+      /* D — 90 % + 10 % */
+      .savoir { width: 860px; }
+      .savoir .lig { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+      .savoir .lig .gr { font-size: 64px; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .jauge-s { position: relative; height: 54px; border-radius: 27px; background: rgba(255,255,255,0.12); overflow: hidden; }
+      .jauge-s .a { position: absolute; left: 0; top: 0; bottom: 0; width: 90%; background: #8ec5ff; transform-origin: 0 50%; }
+      .jauge-s .b { position: absolute; left: 90%; top: 0; bottom: 0; width: 10%; background: #c4a7ff; transform-origin: 0 50%; }
+      .fusee { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 14px; font-size: 30px; font-weight: 800; color: #c4a7ff; }
+      .fusee svg { width: 46px; height: 46px; }
+
+      /* E — deux mondes opposés */
+      .mondes { position: relative; display: flex; justify-content: space-between; align-items: center; width: 880px; }
+      .monde { width: 340px; padding: 22px 14px; border-radius: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 32px; font-weight: 900; }
+      .monde svg { width: 110px; height: 110px; }
+      .diff { font-size: 110px; font-weight: 900; color: #ff8a80; }
+
+      /* F — captures floutées */
+      .tel { position: absolute; top: 240px; width: 330px; height: 640px; border-radius: 40px; overflow: hidden; border: 6px solid rgba(255,255,255,0.85); box-shadow: 0 30px 80px rgba(0,0,0,0.5); background: #fff; }
+      .tel img { display: block; width: 100%; transform-origin: 50% 50%; }
+      .bulles { position: absolute; left: 0; right: 0; top: 925px; height: 100px; }
+      .bulle { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 16px 30px; border-radius: 999px; background: #fff; color: #12160f; font-size: 40px; font-weight: 900; white-space: nowrap; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+      .bulle svg { width: 40px; height: 40px; flex: none; }
+
+      /* H — d'autres shops */
+      .monte { display: flex; align-items: flex-end; justify-content: center; gap: 14px; height: 230px; }
+      .monte i { display: block; width: 70px; border-radius: 14px 14px 4px 4px; background: #7ee2a0; transform-origin: 50% 100%; }
+    </style>
   </head>
   <body>
-    <!-- Projet vide, en attente du rush (voir assets/README.md). -->
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1080"
-      data-height="1920"
-    >
-      <div class="clip" id="attente" data-start="0" data-duration="4" data-track-index="0">
-        <div class="carte carte--sommet">
-          <div class="etiquette">video-53</div>
-          <div class="titre">En attente<br />du rush</div>
-          <div class="sous-titre">nouvelle vidéo</div>
+    <!--
+      video-53 « Google Ads → organique IA, 2 semaines de test ». Demande :
+      full motion design dynamique, aucun son, et floutage total des
+      comptes (rien de reconnaissable). DA Apple.
+      Captures (Instagram ×3, Facebook ×2) floutées en entier : seuls les
+      compteurs de vues (redessinés, entourés de rouge) et les onglets
+      génériques restent nets. Originaux retirés du dépôt.
+      Chiffres affichés : uniquement ceux qu'il dit (2 semaines, 6-7 shops,
+      5 coupés, 2 restants, 90 % / 10 %).
+      Transcript : « l'Organikia » → l'organique IA ; « demande opposée » →
+      « deux mondes opposés » ; « j'en ai que de 5 » → « j'en ai coupé 5 » :
+      à vérifier.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.53" data-width="1080" data-height="1920">
+      <video id="rush" class="clip" src="assets/rush-coupe.mp4" muted data-start="0" data-duration="42.53"></video>
+      <audio id="voix" src="assets/rush-coupe.mp4" data-start="0" data-duration="42.53" data-volume="1"></audio>
+
+      <div class="clip" id="voile" data-start="0" data-duration="42.53" data-track-index="0">
+        <div class="voile-apple"></div>
+      </div>
+
+      <!-- A — un mec du Google Ads se met à l'organique IA -->
+      <div class="clip" id="sA" data-start="0" data-duration="4.15" data-track-index="1">
+        <div class="ile" id="iA">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M12 3 L13.8 9 L20 10 L15 14 L16.5 20.5 L12 17 L7.5 20.5 L9 14 L4 10 L10.2 9 Z" fill="#c4a7ff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Qu'est-ce que ça donne ?</div><div class="ile-sous">un mec du Google Ads sur l'organique IA</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kA" style="padding: 24px 24px">
+            <div class="duo">
+              <div class="bloc" id="a1"><svg viewBox="0 0 150 130"><rect x="10" y="14" width="130" height="30" rx="15" fill="#fff"/><circle cx="30" cy="29" r="7" fill="none" stroke="#5b3df5" stroke-width="3"/><rect x="14" y="56" width="122" height="60" rx="12" fill="rgba(255,255,255,0.9)"/><rect x="24" y="66" width="34" height="18" rx="4" fill="#ffd36e"/><rect x="66" y="68" width="60" height="7" rx="3" fill="#8ec5ff"/><rect x="66" y="82" width="44" height="7" rx="3" fill="#c9cdc4"/><rect x="24" y="94" width="102" height="7" rx="3" fill="#c9cdc4"/></svg>Google Ads</div>
+              <svg class="fleche" viewBox="0 0 110 40"><path id="flA" d="M6 20 H96 M80 8 L98 20 L80 32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"/></svg>
+              <div class="bloc" id="a2"><svg viewBox="0 0 150 130"><rect x="48" y="6" width="56" height="118" rx="12" fill="#fff"/><rect x="54" y="16" width="44" height="98" rx="6" fill="#2b2f36"/><path d="M70 52 V80 L92 66 Z" fill="#ff3b5c"/><path d="M118 20 L121 28 L129 31 L121 34 L118 42 L115 34 L107 31 L115 28 Z" fill="#ffd36e"/><path d="M28 70 L30 75 L35 77 L30 79 L28 84 L26 79 L21 77 L26 75 Z" fill="#c4a7ff"/></svg>Organique IA</div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- B/C — 2 semaines, 6-7 shops, 5 coupés, 2 optimisés -->
+      <div class="clip" id="sB" data-start="4.2" data-duration="10.35" data-track-index="1">
+        <div class="ile" id="iB">
+          <svg class="ile-icone" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="#8ec5ff" stroke-width="2"/><path d="M3.5 10 H20.5 M8 3 V7 M16 3 V7" stroke="#8ec5ff" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre" id="iBt">2 semaines de test</div><div class="ile-sous" id="iBs">à fond</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kB" style="padding: 24px 22px">
+            <div class="rangee" id="shops"></div>
+            <div class="pied" id="pB"><span id="pBt">6-7 shops lancés</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D — accompagnement : 90 % + les 10 % -->
+      <div class="clip" id="sD" data-start="14.6" data-duration="8.2" data-track-index="1">
+        <div class="ile" id="iD">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5" fill="#7ee2a0"/><circle cx="16.5" cy="9" r="3" fill="#8ec5ff"/><path d="M2 20 C2.5 14 13.5 14 14 20 Z" fill="#7ee2a0"/><path d="M12.5 20 C13 15.5 21.5 15.5 22 20 Z" fill="#8ec5ff"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">J'ai pris un accompagnement</div><div class="ile-sous" id="iDs">il me manquait quelques points</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kD" style="padding: 26px 26px">
+            <div class="savoir">
+              <div class="lig"><span>Mes connaissances</span><span class="gr"><span class="bleu" id="cD" style="color: #8ec5ff">0</span><span id="cD2" class="violet"></span> %</span></div>
+              <div class="jauge-s"><div class="a" id="ja"></div><div class="b" id="jb"></div></div>
+              <div class="fusee" id="fD"><svg viewBox="0 0 24 24"><path d="M14 3 C19 3 21 5 21 10 L14 17 L7 10 Z" fill="#c4a7ff"/><circle cx="15" cy="9" r="1.8" fill="#2b2f36"/><path d="M7 10 L4 11 L3 14 L8 13 M14 17 L13 20 L10 21 L11 16" fill="#ffd36e"/><path d="M6 18 L3 21" stroke="#ff9f0a" stroke-width="2" stroke-linecap="round"/></svg>ces 10 % me font aller plus vite</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E — deux mondes opposés -->
+      <div class="clip" id="sE" data-start="22.9" data-duration="4.95" data-track-index="1">
+        <div class="ile" id="iE">
+          <svg class="ile-icone" viewBox="0 0 24 24"><path d="M4 8 H18 L15 5 M20 16 H6 L9 19" fill="none" stroke="#ff8a80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">Pas du tout pareil</div><div class="ile-sous">deux mondes opposés</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kE" style="padding: 24px 24px">
+            <div class="mondes">
+              <div class="monde" id="m1" style="background: rgba(142,197,255,0.2)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#8ec5ff" stroke-width="2.2"/><path d="M15 15 L20 20" stroke="#8ec5ff" stroke-width="2.6" stroke-linecap="round"/></svg>Google Ads</div>
+              <div class="diff" id="dE">≠</div>
+              <div class="monde" id="m2" style="background: rgba(196,167,255,0.2)"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#c4a7ff" stroke-width="2"/><path d="M10.5 9 V15 L15 12 Z" fill="#c4a7ff"/></svg>Organique IA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F — captures floutées : beaucoup de vues, mais pas de ventes -->
+      <div id="sF">
+        <div class="tel" id="t1" style="left: 40px"><img src="assets/insta-b-floute.jpg" alt="" /></div>
+        <div class="tel" id="t2" style="left: 375px"><img src="assets/fb-a-floute.jpg" alt="" /></div>
+        <div class="tel" id="t3" style="left: 710px"><img src="assets/insta-a-floute.jpg" alt="" /></div>
+        <div class="tel" id="t4" style="left: 180px"><img src="assets/insta-c-floute.jpg" alt="" /></div>
+        <div class="tel" id="t5" style="left: 570px"><img src="assets/fb-b-floute.jpg" alt="" /></div>
+        <div class="bulles">
+          <div class="bulle" id="u1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#5b3df5"/><path d="M4.5 12 C7 7.5 17 7.5 19.5 12 C17 16.5 7 16.5 4.5 12 Z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></svg>Beaucoup de vues</div>
+          <div class="bulle" id="u2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#34c759"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>De bons concepts</div>
+          <div class="bulle" id="u3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ff3b30"/><path d="M8 8 L16 16 M16 8 L8 16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span id="u3t">Mais ça ne vendait pas</span></div>
+        </div>
+      </div>
+
+      <!-- G — 5 coupés, il en reste 2 -->
+      <div class="clip" id="sG" data-start="34.35" data-duration="2.0" data-track-index="1">
+        <div class="zone">
+          <div class="carte-apple" id="kG" style="padding: 24px 22px">
+            <div class="rangee" id="shops2"></div>
+            <div class="pied"><span class="rouge">5 coupés</span> · <span class="vert">2 restants</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- H — d'autres shops, la bonne méthode -->
+      <div class="clip" id="sH" data-start="36.4" data-duration="3.45" data-track-index="1">
+        <div class="ile" id="iH">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#34c759"/><path d="M7.5 12.5 L10.5 15.5 L16.5 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre" id="iHt">D'autres shops arrivent</div><div class="ile-sous" id="iHs">avec la bonne méthode</div></div>
+        </div>
+        <div class="zone">
+          <div class="carte-apple" id="kH" style="padding: 24px 30px">
+            <div class="monte"><i style="height: 60px"></i><i style="height: 95px"></i><i style="height: 120px"></i><i style="height: 160px"></i><i style="height: 190px"></i><i style="height: 230px"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- I — fin -->
+      <div class="clip" id="sI" data-start="39.9" data-duration="2.63" data-track-index="1">
+        <div class="ile" id="iI">
+          <svg class="ile-icone" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="#ffd36e" stroke-width="2"/><path d="M12 9 V13 L15 15 M9 3 H15" stroke="#ffd36e" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="ile-bloc"><div class="ile-titre">En combien de temps je chiffre ?</div><div class="ile-sous" id="iIs">like et abonne-toi</div></div>
+        </div>
+      </div>
+
+      <div class="clip" id="sous-titres" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html" data-start="0" data-duration="42.53" data-track-index="5"></div>
     </div>
+
     <script>
+      /* les 7 shops (positions fixes) */
+      const boutique = (c) => `<svg viewBox="0 0 66 60"><path d="M6 20 L11 6 H55 L60 20 Z" fill="${c}"/><rect x="10" y="24" width="46" height="32" rx="4" fill="#e7ebe3"/><rect x="27" y="36" width="12" height="20" rx="2" fill="#8ec5ff"/></svg>`;
+      const croix = `<svg class="croix" viewBox="0 0 108 108"><path d="M22 22 L86 86 M86 22 L22 86" stroke="#ff3b30" stroke-width="9" stroke-linecap="round"/></svg>`;
+      const couleurs = ["#ffb3ab", "#ffd36e", "#8ec5ff", "#c4a7ff", "#ffb3ab", "#7ee2a0", "#7ee2a0"];
+      ["#shops", "#shops2"].forEach((sel) => {
+        const r = document.querySelector(sel);
+        couleurs.forEach((c, k) => r.insertAdjacentHTML("beforeend", `<div class="sh ${k < 5 ? "ko" : "ok"}">${boutique(c)}${k < 5 ? croix : ""}</div>`));
+      });
+
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#attente .carte",
-        { xPercent: 18, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
-        0.2,
-      );
+
+      function morpheEntre(sel, t, duree = 0.55) {
+        tl.fromTo(sel,
+          { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 999px)", opacity: 1, filter: "blur(0px)", duration: duree, ease: "expo.out" }, t);
+        tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, stagger: 0.05 }, t + duree * 0.3);
+      }
+      function morpheSort(sel, t, duree = 0.28) {
+        tl.to(`${sel} > *`, { opacity: 0, filter: "blur(6px)", duration: 0.1 }, t);
+        tl.to(sel, { clipPath: "inset(30% 42% 30% 42% round 999px)", opacity: 0, filter: "blur(8px)", duration: duree, ease: "power3.in" }, t + 0.04);
+      }
+      function sortDuBas(sel, t) {
+        tl.fromTo(sel, { y: 170, opacity: 0, filter: "blur(14px)", scale: 0.9 },
+          { y: 0, opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.55, ease: "expo.out" }, t);
+      }
+      function rentre(sel, t) {
+        tl.to(sel, { y: -60, opacity: 0, filter: "blur(12px)", scale: 0.95, duration: 0.28, ease: "power2.in" }, t);
+      }
+      function changeTexte(sel, texte, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.12 }, t);
+        tl.call(() => { document.querySelector(sel).textContent = texte; }, null, t + 0.12);
+        tl.to(sel, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, t + 0.13);
+      }
+      const fr = (v) => Math.round(v).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
+      function compte(sel, de, a, t, duree) {
+        const o = { v: de };
+        tl.fromTo(o, { v: de }, { v: a, duration: duree, ease: "power3.out", onUpdate() { document.querySelector(sel).textContent = fr(o.v); } }, t);
+      }
+      function pop(sel, t) {
+        tl.fromTo(sel, { opacity: 0, y: 26, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(2)" }, t);
+      }
+      function bulle(sel, t) {
+        tl.fromTo(sel, { opacity: 0, y: 40, scale: 0.8, filter: "blur(8px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(2)" }, t);
+      }
+      function bulleSort(sel, t) {
+        tl.to(sel, { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, t);
+      }
+
+      /* Cadrage : punch-in / punch-out à chaque coupe */
+      const coupes = [0, 4.2, 6.533, 8.266, 9.899, 16.299, 17.266, 24.466, 27.899, 30.432, 34.365, 39.899, 42.53];
+      for (let k = 0; k < coupes.length - 1; k++) {
+        const s = k % 2 ? 1.1 : 1.0;
+        tl.set("#rush", { scale: s }, coupes[k]);
+        tl.to("#rush", { scale: s + 0.025, duration: coupes[k + 1] - coupes[k] - 0.02, ease: "none" }, coupes[k] + 0.001);
+      }
+
+      /* A — Google Ads → organique IA */
+      morpheEntre("#iA", 0.1);
+      sortDuBas("#kA", 0.4);
+      tl.set(["#a1", "#a2"], { opacity: 0 }, 0);
+      pop("#a1", 1.9);
+      tl.to("#flA", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 2.9);
+      pop("#a2", 3.35);
+      tl.fromTo("#a2", { boxShadow: "0 0 0 0 rgba(196,167,255,0)" }, { boxShadow: "0 0 0 10px rgba(196,167,255,0.55)", duration: 0.25, yoyo: true, repeat: 1 }, 3.6);
+      morpheSort("#iA", 3.85);
+      rentre("#kA", 3.87);
+
+      /* B — 2 semaines, 6-7 shops */
+      morpheEntre("#iB", 4.25);
+      sortDuBas("#kB", 5.4);
+      tl.set("#shops .sh", { opacity: 0 }, 4.2);
+      tl.set(["#shops .croix"], { opacity: 0 }, 4.2);
+      tl.fromTo("#shops .sh", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, stagger: 0.12, ease: "back.out(2.2)" }, 6.6);
+      changeTexte("#iBt", "6-7 shops lancés", 7.3);
+      changeTexte("#iBs", "en deux semaines", 7.35);
+      /* C — méthodo pas bonne → 5 coupés → 2 optimisés */
+      changeTexte("#iBt", "Méthodo pas bonne au début", 8.3);
+      changeTexte("#iBs", "la recherche produit n'allait pas", 8.35);
+      changeTexte("#pBt", "5 shops coupés", 10.4);
+      tl.fromTo("#shops .croix", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.1, ease: "back.out(2.5)" }, 10.45);
+      tl.to("#shops .ko", { opacity: 0.35, scale: 0.88, duration: 0.3, stagger: 0.08 }, 10.7);
+      changeTexte("#iBt", "Il m'en reste 2", 13.3);
+      changeTexte("#iBs", "optimisés", 13.35);
+      changeTexte("#pBt", "2 shops optimisés ✓", 13.6);
+      tl.to("#shops .ok", { scale: 1.15, boxShadow: "0 0 0 8px rgba(52,199,89,0.6)", duration: 0.3, ease: "back.out(2)" }, 13.6);
+      morpheSort("#iB", 14.3);
+      rentre("#kB", 14.32);
+
+      /* D — accompagnement, 90 % + 10 % */
+      morpheEntre("#iD", 14.65);
+      changeTexte("#iDs", "il me manquait quelques points", 16.6);
+      sortDuBas("#kD", 18.9);
+      tl.set(["#ja", "#jb"], { scaleX: 0 }, 14.6);
+      tl.set("#fD", { opacity: 0 }, 14.6);
+      tl.to("#ja", { scaleX: 1, duration: 0.9, ease: "power2.out" }, 19.5);
+      compte("#cD", 0, 90, 19.5, 0.9);
+      tl.to("#jb", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 21.4);
+      compte("#cD", 90, 100, 21.4, 0.5);
+      tl.to("#cD", { color: "#c4a7ff", duration: 0.3 }, 21.4);
+      tl.fromTo("#fD", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(2)" }, 21.9);
+      morpheSort("#iD", 22.55);
+      rentre("#kD", 22.57);
+
+      /* E — deux mondes opposés */
+      morpheEntre("#iE", 22.95);
+      sortDuBas("#kE", 23.6);
+      tl.fromTo("#m1", { x: 140 }, { x: 0, duration: 0.6, ease: "expo.out" }, 24.5);
+      tl.fromTo("#m2", { x: -140 }, { x: 0, duration: 0.6, ease: "expo.out" }, 24.5);
+      tl.fromTo("#dE", { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: 0.45, ease: "back.out(2.5)" }, 24.7);
+      tl.to("#m1", { y: -10, duration: 0.18, yoyo: true, repeat: 1 }, 26.15);
+      tl.to("#m2", { y: -10, duration: 0.18, yoyo: true, repeat: 1 }, 26.7);
+      morpheSort("#iE", 27.6);
+      rentre("#kE", 27.62);
+
+      /* F — captures floutées */
+      tl.set(["#t1", "#t2", "#t3", "#t4", "#t5", "#u1", "#u2", "#u3"], { opacity: 0 }, 0);
+      tl.fromTo("#t1", { opacity: 0, y: 220, rotate: -12, filter: "blur(14px)" }, { opacity: 1, y: 20, rotate: -6, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 27.95);
+      tl.fromTo("#t2", { opacity: 0, y: 220, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 28.1);
+      tl.fromTo("#t3", { opacity: 0, y: 220, rotate: 12, filter: "blur(14px)" }, { opacity: 1, y: 20, rotate: 6, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 28.25);
+      bulle("#u1", 29.0);
+      tl.fromTo("#t2 img", { scale: 1 }, { scale: 1.25, duration: 0.9, ease: "power3.inOut" }, 29.9);
+      bulleSort("#u1", 30.3);
+      tl.to(["#t1", "#t2", "#t3"], { opacity: 0, y: -80, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, 30.35);
+      tl.fromTo("#t4", { opacity: 0, x: -200, rotate: -8, filter: "blur(14px)" }, { opacity: 1, x: 0, rotate: -4, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 30.5);
+      tl.fromTo("#t5", { opacity: 0, x: 200, rotate: 8, filter: "blur(14px)" }, { opacity: 1, x: 0, rotate: 4, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 30.6);
+      bulle("#u2", 30.75);
+      bulleSort("#u2", 31.6);
+      bulle("#u3", 31.75);
+      tl.to(["#t4", "#t5"], { filter: "grayscale(0.8) blur(0px)", duration: 0.5 }, 31.9);
+      changeTexte("#u3t", "Pas listé les bons produits", 33.5);
+      tl.to(["#t4", "#t5", "#u3"], { opacity: 0, y: -80, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, 34.05);
+
+      /* G — 5 coupés, 2 restants */
+      sortDuBas("#kG", 34.4);
+      tl.set("#shops2 .ko", { opacity: 0.35, scale: 0.88 }, 34.35);
+      tl.fromTo("#shops2 .ok", { scale: 1 }, { scale: 1.15, boxShadow: "0 0 0 8px rgba(52,199,89,0.6)", duration: 0.3, ease: "back.out(2)" }, 35.6);
+      rentre("#kG", 36.05);
+
+      /* H — d'autres shops, la bonne méthode */
+      morpheEntre("#iH", 36.45);
+      sortDuBas("#kH", 36.6);
+      tl.fromTo("#kH .monte i", { scaleY: 0 }, { scaleY: 1, duration: 0.35, stagger: 0.1, ease: "back.out(1.8)" }, 36.9);
+      changeTexte("#iHt", "On va envoyer du lourd", 38.7);
+      morpheSort("#iH", 39.6);
+      rentre("#kH", 39.62);
+
+      /* I — fin */
+      morpheEntre("#iI", 39.95);
+      tl.to("#iI", { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1 }, 41.85);
+
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
